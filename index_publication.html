@@ -22,8 +22,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/id_clipart.png">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/id_clipart.png">
   <link rel="manifest" href="icons/site.webmanifest">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
   <link rel="stylesheet" type="text/css" href="index.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160123878-1"></script>
@@ -55,407 +53,412 @@
   }
   </script>
 
+  <script defer src="publications.js"></script>
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="navbar navbar-expand-md navbar-light site-nav">
-      <a href="index.html" class="navbar-brand site-brand">Cheng He <span>何成</span></a>
-      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"
-        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarCollapse">
-        <div class="navbar-nav ml-auto">
-          <a href="index.html" class="nav-item nav-link">Home</a>
-          <a href="index_publication.html" class="nav-item nav-link active">Publications</a>
-          <a href="index_vitae.html" class="nav-item nav-link">Vitae</a>
-          <a href="https://www.chenghehust.com/SmartGrid.github.io/" class="nav-item nav-link" target="_blank" rel="noopener noreferrer">Smart Grid TF</a>
-        </div>
-      </div>
+    <a class="brand" href="index.html">Cheng He <span lang="zh">何成</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index_publication.html" aria-current="page">Publications</a>
+      <a href="index_vitae.html">Vitae</a>
+      <a href="https://www.chenghehust.com/SmartGrid.github.io/" target="_blank" rel="noopener noreferrer">Smart Grid TF</a>
     </nav>
   </header>
 
-  <main>
-    <section class="content-section publications-page" aria-labelledby="publications-title">
-        <div class="section-heading">
-          <p class="eyebrow">Full bibliography</p>
-          <h1 id="publications-title">Publications</h1>
-        </div>
-        <div class="bib-link">
-          <a class="button primary" href="assets/code/Publication-List-ChengHe.bib" download>Download BibTeX (97 entries)</a>
-        </div>
-        <p class="publication-intro">Journal articles, conference proceedings, and preprints in computational intelligence, evolutionary optimization, and smart grid engineering. See also <a href="https://scholar.google.com/citations?user=I28xMFQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
-        <div class="pub-summary" aria-label="Publication summary">
-          <div><strong>97</strong><span>Total publications</span></div>
-          <div><strong>63</strong><span>Journal articles</span></div>
-          <div><strong>32</strong><span>Conference papers</span></div>
-          <div><strong>2</strong><span>Preprints</span></div>
-        </div>
-        <nav class="publication-nav" aria-label="Publication sections">
-          <a href="#journals">Journals</a>
-          <a href="#preprints">Preprints</a>
-          <a href="#conferences">Conferences</a>
-        </nav>
+  <main id="main" class="publications-page">
+    <div class="heading bibliography">
+      <h1 id="publications-title">Publications</h1>
+      <div class="links">
+        <a href="assets/code/Publication-List-ChengHe.bib" download>Download BibTeX</a>
+        <a href="https://scholar.google.com/citations?user=I28xMFQAAAAJ&amp;hl=zh-CN">Google Scholar</a>
+      </div>
+    </div>
+    <div class="filters" hidden>
+      <div class="search-tools">
+        <input type="search" aria-label="Search publications" placeholder="Search titles, authors, venues or DOI">
+        <select aria-label="Year" id="year"><option value="">All years</option></select>
+        <select aria-label="Cheng He’s authorship" id="role">
+          <option value="">All roles</option>
+          <option value="lead">First or corresponding</option>
+          <option value="first">First listed</option>
+          <option value="equal">Co-first (#)</option>
+          <option value="corresponding">Corresponding (*)</option>
+        </select>
+      </div>
+      <div class="categories" role="group" aria-label="Publication type">
+        <button type="button" data-category="" aria-pressed="true">All <span>97</span></button>
+        <button type="button" data-category="journals" aria-pressed="false">Journals <span>63</span></button>
+        <button type="button" data-category="conferences" aria-pressed="false">Conferences <span>32</span></button>
+        <button type="button" data-category="preprints" aria-pressed="false">Preprints <span>2</span></button>
+      </div>
+      <div class="filter-status">
+        <span role="status" id="result-count"></span>
+        <button type="button" id="clear" hidden>Clear filters</button>
+      </div>
+    </div>
+    <noscript><div class="links"><a href="#journals">Journals</a><a href="#conferences">Conferences</a><a href="#preprints">Preprints</a></div></noscript>
 
-      <section class="pub-section" id="journals" aria-labelledby="journals-heading">
+    <section class="pub-section" id="journals" aria-labelledby="journals-heading">
         <div class="pub-section-heading">
           <h2 id="journals-heading">Journals</h2>
           <span class="pub-count">63</span>
         </div>
         <ol class="pub-list">
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2026</span></li>
-          <li class="pub-entry" data-year="2026" id="embodied-robot-design-llm">
+          <li class="pub-year-marker" id="journals-2026" aria-hidden="true"><span class="pub-year-label">2026</span></li>
+          <li class="pub-entry" data-cite="Liu2026EmbodiedRobotDesign" data-year="2026" id="embodied-robot-design-llm">
             <span class="pub-title">Embodied Robot Design via Large Language Model-Assisted Task Generation and Knowledge Transfer</span>
             <span class="pub-authors">Shulei Liu, <strong class="pub-author-self">Cheng He</strong>, Sanaz Mostaghim, Handing Wang*.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, Early Access, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11827163" target="_blank" rel="noopener noreferrer">IEEE Xplore</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TEVC.2026.3760093" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TEVC.2026.3760093</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11827163" target="_blank" rel="noopener noreferrer">IEEE Xplore</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TEVC.2026.3760093" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/TEVC.2026.3760093" title="10.1109/TEVC.2026.3760093">DOI<span>: 10.1109/TEVC.2026.3760093</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2026" id="topology-independent-capacitor-state">
+          <li class="pub-entry" data-cite="Guo2026TopologyIndependentCapacitorState" data-year="2026" id="topology-independent-capacitor-state">
             <span class="pub-title">Topology-Independent Indirect Measurement of Breakdown Capacitor State in Capacitor Voltage Transformers Without PMUs</span>
             <span class="pub-authors">Panpan Guo, <strong class="pub-author-self">Cheng He</strong>, Chuanji Zhang, Cheng Cheng, Songhui Zhang, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Instrumentation and Measurement</span>, Early Access, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11797669" target="_blank" rel="noopener noreferrer">IEEE Xplore</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TIM.2026.3754109" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TIM.2026.3754109</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11797669" target="_blank" rel="noopener noreferrer">IEEE Xplore</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TIM.2026.3754109" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/TIM.2026.3754109" title="10.1109/TIM.2026.3754109">DOI<span>: 10.1109/TIM.2026.3754109</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2026" id="smart-meter-failure-rate">
+          <li class="pub-entry" data-cite="Zhang2026SmartMeterFailureRate" data-year="2026" id="smart-meter-failure-rate">
             <span class="pub-title">Interpretable Failure Rate Prediction for Grouped Smart Meters using Bayesian Network–enhanced Survival Modeling</span>
             <span class="pub-authors">Zhengbo Zhang, Chuanji Zhang, <strong class="pub-author-self">Cheng He*</strong>, Yuntian Zhou, Tianfu Huang, and Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Smart Grid</span>, Early Access, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Smart_Meter_Failure_Rate_Prediction_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TSG.2026.3745893" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TSG.2026.3745893</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Smart_Meter_Failure_Rate_Prediction_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TSG.2026.3745893" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/TSG.2026.3745893" title="10.1109/TSG.2026.3745893">DOI<span>: 10.1109/TSG.2026.3745893</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2026">
+          <li class="pub-entry" data-cite="He2026AdvancedSensingMaterials" data-year="2026">
             <span class="pub-title">Advanced Sensing Materials and Their Applications for Power Sensors</span>
             <span class="pub-authors">Weigen Chen, Yuxuan Song, Jun Hu, Xia Chen, Han Peng, <strong class="pub-author-self">Cheng He</strong>, Xing Fan, Wentao Zhang, Shijie Cheng.</span>
             <span class="pub-meta"><span class="pub-venue">High Voltage</span>, 11(5), 1327-1359, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/hve2.70233" target="_blank" rel="noopener noreferrer">Publisher</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1049/hve2.70233" target="_blank" rel="noopener noreferrer">DOI: 10.1049/hve2.70233</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/hve2.70233" target="_blank" rel="noopener noreferrer">Publisher</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1049/hve2.70233" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1049/hve2.70233" title="10.1049/hve2.70233">DOI<span>: 10.1049/hve2.70233</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2026">
+          <li class="pub-entry" data-cite="He2026ExplorationLargeModelEnabledIntelliSenseParadigms" data-year="2026">
             <span class="pub-title">Exploration of Large-model-enabled IntelliSense Paradigms for Power Equipment Operation States</span>
               <span class="pub-note">Chinese title: 大模型赋能的电力装备运行状态智能感知新模式探索</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Zixin Wang, Yuntian Zhou, Yonglin He, Chuanji Zhang, Hongbin Li, Shijie Cheng.</span>
             <span class="pub-meta"><span class="pub-venue">High Voltage Engineering</span>, 52(7), 3022-3039, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Large_Model_IntelliSense_Power_Equipment_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.13336/j.1003-6520.hve.20260171" target="_blank" rel="noopener noreferrer">DOI: 10.13336/j.1003-6520.hve.20260171</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Large_Model_IntelliSense_Power_Equipment_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.13336/j.1003-6520.hve.20260171" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.13336/j.1003-6520.hve.20260171" title="10.13336/j.1003-6520.hve.20260171">DOI<span>: 10.13336/j.1003-6520.hve.20260171</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2026">
+          <li class="pub-entry" data-cite="He2026ReinforcementLearningEnhancedZerothOrderOptimization" data-year="2026">
             <span class="pub-title">Reinforcement Learning Enhanced Zeroth-Order Optimization for Large-Scale Multiobjective Optimization Problems</span>
             <span class="pub-authors">Yonglin He, <strong class="pub-author-self">Cheng He*</strong>, Zhichao Lu, Ye Tian, Handing Wang, Yinglan Feng, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 108, 102514, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Reinforcement_Learning_Zeroth_Order_Optimization_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1016/j.swevo.2026.102514" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.swevo.2026.102514</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Reinforcement_Learning_Zeroth_Order_Optimization_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1016/j.swevo.2026.102514" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1016/j.swevo.2026.102514" title="10.1016/j.swevo.2026.102514">DOI<span>: 10.1016/j.swevo.2026.102514</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2026">
+          <li class="pub-entry" data-cite="Gao2026OnlineEvaluationMeasurementUncertaintySensorNetworks" data-year="2026">
             <span class="pub-title">Online Evaluation of Measurement Uncertainty in Sensor Networks: A Case Study on Voltage Transformers</span>
             <span class="pub-authors">Zihan Gao, <strong class="pub-author-self">Cheng He*</strong>, Chuanji Zhang, Cheng Cheng, Yuxuan Zhang, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Industrial Informatics</span>, Early Access, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Sensor_Network_Measurement_Uncertainty_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11436073" target="_blank" rel="noopener noreferrer">Publisher</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TII.2026.3665190" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TII.2026.3665190</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a href="research/tii2026.html">Overview</a><a class="pub-link pub-link-paper" href="assets/pdf/Sensor_Network_Measurement_Uncertainty_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11436073" target="_blank" rel="noopener noreferrer">Publisher</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TII.2026.3665190" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/TII.2026.3665190" title="10.1109/TII.2026.3665190">DOI<span>: 10.1109/TII.2026.3665190</span></a></div>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2025</span></li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-year-marker" id="journals-2025" aria-hidden="true"><span class="pub-year-label">2025</span></li>
+          <li class="pub-entry" data-cite="Tian2025UniversalFrameworkAutomaticallyGeneratingSingleMulti" data-year="2025">
             <span class="pub-title">A Universal Framework for Automatically Generating Single- and Multi-Objective Evolutionary Algorithms</span>
             <span class="pub-authors">Ye Tian, Xuhong Qi, Shangshang Yang, <strong class="pub-author-self">Cheng He</strong>, Kay Chen Tan, Yaochu Jin, Xingyi Zhang*.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, Early Access, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Universal_Framework_Evolutionary_Algorithms_2025.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11303094" target="_blank" rel="noopener noreferrer">Publisher</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TEVC.2025.3645645" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TEVC.2025.3645645</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Universal_Framework_Evolutionary_Algorithms_2025.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-paper" href="https://ieeexplore.ieee.org/document/11303094" target="_blank" rel="noopener noreferrer">Publisher</a><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TEVC.2025.3645645" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/TEVC.2025.3645645" title="10.1109/TEVC.2025.3645645">DOI<span>: 10.1109/TEVC.2025.3645645</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="He2025ReviewInstrumentTransformerMeasurementErrorEvaluation" data-year="2025">
             <span class="pub-title">A Review of Instrument Transformer and Measurement Error Evaluation Technologies</span>
               <span class="pub-note">Chinese title: 高压电力互感器及其误差在线评估技术综述</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Yuntian Zhou, Chuanji Zhang*, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">High Voltage Engineering</span>, published online 30 October 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Instrument_Transformer_Error_Evaluation_Review_2025.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.13336/j.1003-6520.hve.20251064" target="_blank" rel="noopener noreferrer">DOI: 10.13336/j.1003-6520.hve.20251064</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Instrument_Transformer_Error_Evaluation_Review_2025.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.13336/j.1003-6520.hve.20251064" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.13336/j.1003-6520.hve.20251064" title="10.13336/j.1003-6520.hve.20251064">DOI<span>: 10.13336/j.1003-6520.hve.20251064</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="He2025DevelopmentStrategyAdvancedElectricalSensingMaterials" data-year="2025">
             <span class="pub-title">Development Strategy of Advanced Electrical Sensing Materials and Technologies</span>
               <span class="pub-note">Chinese title: 先进电工传感材料及技术发展战略</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Weigen Chen*, Jun Hu, Han Peng, Xia Chen, Shijie Cheng.</span>
             <span class="pub-meta"><span class="pub-venue">High Voltage Engineering</span>, 51(8), 3846-3876, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Advanced_Electrical_Sensing_Materials_Strategy_2025.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.13336/j.1003-6520.hve.20250847" target="_blank" rel="noopener noreferrer">DOI: 10.13336/j.1003-6520.hve.20250847</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-paper" href="assets/pdf/Advanced_Electrical_Sensing_Materials_Strategy_2025.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link pub-link-doi" href="https://doi.org/10.13336/j.1003-6520.hve.20250847" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.13336/j.1003-6520.hve.20250847" title="10.13336/j.1003-6520.hve.20250847">DOI<span>: 10.13336/j.1003-6520.hve.20250847</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Ma2025KnowledgeAssistedApproachContactlessCurrentMeasurement" data-year="2025">
             <span class="pub-title">Knowledge-assisted Approach for Contactless Current Measurement in Multiconductor Systems</span>
             <span class="pub-authors">Chaojun Ma, Yingying Xu, Qing Chen, Yang Jiao, Zeming Qu, <strong class="pub-author-self">Cheng He*</strong>.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Industry Applications</span>, 61(4), 6031-6041, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TIA.2025.3545016" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TIA.2025.3545016</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TIA.2025.3545016" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/TIA.2025.3545016" title="10.1109/TIA.2025.3545016">DOI<span>: 10.1109/TIA.2025.3545016</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Shao2025EvolutionaryComputationSparseMultiObjectiveOptimization" data-year="2025">
             <span class="pub-title">Evolutionary Computation for Sparse Multi-Objective Optimization: A Survey</span>
             <span class="pub-authors">Shuai Shao, Ye Tian, Yajie Zhang, Shangshang Yang, Panpan Zhang, <strong class="pub-author-self">Cheng He</strong>, Xingyi Zhang, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">ACM Computing Surveys</span>, 57(11), 289-324, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1145/3734865" target="_blank" rel="noopener noreferrer">DOI: 10.1145/3734865</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1145/3734865" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1145/3734865" title="10.1145/3734865">DOI<span>: 10.1145/3734865</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Lin2025SurrogateAssistedMultiobjectiveGeneSelectionCell" data-year="2025">
             <span class="pub-title">Surrogate-assisted Multiobjective Gene Selection for Cell Classification from Large-scale Single-cell RNA Sequencing Data</span>
             <span class="pub-authors">Jianqing Lin, <strong class="pub-author-self">Cheng He</strong>, Hanjing Jiang, Yabing Huang*, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 29(3), 601-615, 2025.</span>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="He2025ArtificialEvolutionaryIntelligenceAEIEvolutionaryComputation" data-year="2025">
             <span class="pub-title">Artificial Evolutionary Intelligence (AEI): Evolutionary Computation Evolves with Large Language Models</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ye Tian*, Zhichao Lu.</span>
             <span class="pub-meta"><span class="pub-venue">Journal of Membrane Computing</span>, 7(2), 135-152, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/s41965-024-00172-x" target="_blank" rel="noopener noreferrer">DOI: 10.1007/s41965-024-00172-x</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/s41965-024-00172-x" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1007/s41965-024-00172-x" title="10.1007/s41965-024-00172-x">DOI<span>: 10.1007/s41965-024-00172-x</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Lin2025VariableReconstructionEvolutionaryExpensiveLargeScale" data-year="2025">
             <span class="pub-title">Variable Reconstruction for Evolutionary Expensive Large-scale Multiobjective Optimization and Its Application on Aerodynamic Design</span>
             <span class="pub-authors">Jianqing Lin, <strong class="pub-author-self">Cheng He</strong>, Ye Tian, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE/CAA Journal of Automatica Sinica</span>, 12(4), 719-733, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/JAS.2024.124947" target="_blank" rel="noopener noreferrer">DOI: 10.1109/JAS.2024.124947</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/JAS.2024.124947" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/JAS.2024.124947" title="10.1109/JAS.2024.124947">DOI<span>: 10.1109/JAS.2024.124947</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Pan2025ComputationallyExpensiveHighDimensionalMultiobjectiveOptimization" data-year="2025">
             <span class="pub-title">Computationally Expensive High-dimensional Multiobjective Optimization via Surrogate-assisted Reformulation and Decomposition</span>
             <span class="pub-authors">Linqiang Pan, Jianqing Lin, Handing Wang, <strong class="pub-author-self">Cheng He*</strong>, Tan Kay Chen, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 29(4), 921-935, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TEVC.2024.3380327" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TEVC.2024.3380327</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/TEVC.2024.3380327" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/TEVC.2024.3380327" title="10.1109/TEVC.2024.3380327">DOI<span>: 10.1109/TEVC.2024.3380327</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Yan2025UnsupervisedOnlinePoorContactDetectionSecondary" data-year="2025">
             <span class="pub-title">Unsupervised Online Poor Contact Detection in the Secondary Circuit of Voltage Transformers</span>
             <span class="pub-authors">Xin Yan, <strong class="pub-author-self">Cheng He*</strong>, Chuanji Zhang, Cheng Cheng, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">Measurement</span>, 240, 115543, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1016/j.measurement.2024.115543" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.measurement.2024.115543</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1016/j.measurement.2024.115543" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1016/j.measurement.2024.115543" title="10.1016/j.measurement.2024.115543">DOI<span>: 10.1016/j.measurement.2024.115543</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Gu2025LargeScaleMultiobjectiveEvolutionaryAlgorithmGuided" data-year="2025">
             <span class="pub-title">Large-Scale Multiobjective Evolutionary Algorithm Guided by Low-Dimensional Surrogates of Scalarization Functions</span>
             <span class="pub-authors">Haoran Gu, Handing Wang, <strong class="pub-author-self">Cheng He</strong>, Bo Yuan, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">Evolutionary Computation</span>, 33(3), 309-334, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1162/evco_a_00354" target="_blank" rel="noopener noreferrer">DOI: 10.1162/evco_a_00354</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1162/evco_a_00354" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1162/evco_a_00354" title="10.1162/evco_a_00354">DOI<span>: 10.1162/evco_a_00354</span></a></div>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2024</span></li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-year-marker" id="journals-2024" aria-hidden="true"><span class="pub-year-label">2024</span></li>
+          <li class="pub-entry" data-cite="Li2024KnowledgeAssistedDifferentialEvolutionBasedNon" data-year="2024">
             <span class="pub-title">Knowledge-assisted Differential Evolution based Non-contact Voltage Measurement for Multiconductor Systems in Smart Grid</span>
             <span class="pub-authors">Hongbin Li, Chaojun Ma, Qing Chen, Yang Jiao, <strong class="pub-author-self">Cheng He*</strong>.</span>
             <span class="pub-meta"><span class="pub-venue">Advanced Engineering Informatics</span>, 62: 102740, 2024.</span>
           </li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-entry" data-cite="Li2024KnowledgeBasedCooperativeCoEvolutionaryAlgorithm" data-year="2024">
             <span class="pub-title">A Knowledge-based Cooperative Co-evolutionary Algorithm for Non-contact Voltage Measurement</span>
             <span class="pub-authors">Hongbin Li, Chaojun Ma, Chuanji Zhang, Qing Chen, <strong class="pub-author-self">Cheng He*</strong>, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Emerging Topics in Computational Intelligence</span>, 8(2), 1142-1155, 2024.</span>
           </li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-entry" data-cite="He2024LargeScaleMultiobjectiveOptimizationViaReformulated" data-year="2024">
             <span class="pub-title">Large-scale Multiobjective Optimization via Reformulated Decision Variable Analysis</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ran Cheng*, Lianghao Li, Kay Chen Tan, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 28(1), 47-61, 2024. <span class="pub-highlight">(ESI Highly Cited Paper)</span></span>
           </li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-entry" data-cite="Li2024ClusteringBasedGeneticOffspringGenerationSolving" data-year="2024">
             <span class="pub-title">Clustering-based Genetic Offspring Generation for Solving Multi-Objective Optimization Problems with Intricate Pareto Sets</span>
             <span class="pub-authors">Lianghao Li, Jianqing Lin, <strong class="pub-author-self">Cheng He</strong>, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">Applied Soft Computing</span>, 154 (111341), 2024.</span>
           </li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-entry" data-cite="Zhang2024DetectingBreakdownsCapacitorVoltageTransformersKnowledge" data-year="2024">
             <span class="pub-title">Detecting Breakdowns in Capacitor Voltage Transformers: A Knowledge-assisted Online Approach</span>
             <span class="pub-authors">Chuanji Zhang, Panpan Guo, Cheng Cheng, <strong class="pub-author-self">Cheng He</strong>, Linqiang Pan, Hongbin Li*.</span>
             <span class="pub-meta"><span class="pub-venue">Measurement</span>, 114197, 2024.</span>
           </li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-entry" data-cite="Li2024SupervisedReconstructionHighDimensionalExpensiveMultiobjective" data-year="2024">
             <span class="pub-title">Supervised Reconstruction for High-dimensional Expensive Multiobjective Optimization</span>
             <span class="pub-authors">Hongbin Li, Jianqing Lin*, <strong class="pub-author-self">Cheng He</strong>, Qing Chen, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Emerging Topics in Computational Intelligence</span>, 8(2), 1814-1827, 2024.</span>
           </li>
-          <li class="pub-entry" data-year="2024">
-            <span class="pub-title">An Inverse Design Method for Supercritical Airfoil Based on Conditional Generative Models</span>
-            <span class="pub-authors">Jing Wang, Runze Li, <strong class="pub-author-self">Cheng He</strong>, Haixin Chen, Ran Cheng, Chen Zhai, Miao Zhang.</span>
-            <span class="pub-meta"><span class="pub-venue">Chinese Journal of Aeronautics</span>, 35(3), 62-74, 2022. CAJ 2021-2024 High-impact Paper</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-award" href="https://mp.weixin.qq.com/s/elB032Y5J403TWUokYKITg" target="_blank" rel="noopener noreferrer">CAJ 2021-2024 High-impact Paper</a></div>
-          </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2023</span></li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-year-marker" id="journals-2023" aria-hidden="true"><span class="pub-year-label">2023</span></li>
+          <li class="pub-entry" data-cite="Zhang2023PhysicsInformationEnabledSelfUpdatingMethod" data-year="2023">
             <span class="pub-title">A Physics-information-enabled Self-updating Method to Monitor Measurement Error of Capacitor Voltage Transformers</span>
             <span class="pub-authors">Yuxuan Zhang, Chuanji Zhang, <strong class="pub-author-self">Cheng He</strong>, Hongbin Li, Qing Chen, Panpan Guo, Cheng Cheng.</span>
             <span class="pub-meta"><span class="pub-venue">Measurement</span>, 220, 113295, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="He2023GuestEditorialSpecialIssueEmergingTopics" data-year="2023">
             <span class="pub-title">Guest Editorial for Special Issue "Emerging topics in evolutionary multiobjective optimization"</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Dunwei Gong, Tan Kay Chen.</span>
             <span class="pub-meta"><span class="pub-venue">Complex &amp; Intelligent Systems</span>, 9, 1115-1116, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="He2023EvolutionaryMultiobjectiveOptimizationViaEfficientSampling" data-year="2023">
             <span class="pub-title">Evolutionary Multiobjective Optimization via Efficient Sampling-based Offspring Generation</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Lianghao Li, Ran Cheng, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">Complex &amp; Intelligent Systems</span>, 9, 4977-4993, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="Tian2023PairwiseComparisonBasedSurrogateAssistedEvolutionary" data-year="2023">
             <span class="pub-title">A Pairwise Comparison Based Surrogate-Assisted Evolutionary Algorithm for Expensive Multi-objective Optimization</span>
             <span class="pub-authors">Ye Tian, Jiaxing Hu, <strong class="pub-author-self">Cheng He</strong>, Haiping Ma, Limiao Zhang, Xingyi Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 80, 101323, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="Tian2023PrincipledDesignTranslationScaleRotationInvariant" data-year="2023">
             <span class="pub-title">Principled Design of Translation, Scale, and Rotation Invariant Variation Operators for Metaheuristics</span>
             <span class="pub-authors">Ye Tian, Xingyi Zhang, <strong class="pub-author-self">Cheng He</strong>, Tan Kay Chen, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">Chinese Journal of Electronics</span>, 32(1), 111-129, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="RelativeNAS" data-year="2023">
             <span class="pub-title">RelativeNAS: Relative Neural Architecture Search via Slow-fast Learning</span>
             <span class="pub-authors">Hao Tan, Ran Cheng*, Shihua Huang, <strong class="pub-author-self">Cheng He</strong>, Changxiao Qiu, Fan Yang, Ping Luo.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Neural Networks and Learning Systems</span>, 34(1), 475-489, 2023.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2022</span></li>
-          <li class="pub-entry" data-year="2022">
+          <li class="pub-year-marker" id="journals-2022" aria-hidden="true"><span class="pub-year-label">2022</span></li>
+          <li class="pub-entry" data-cite="Wang2022InverseDesignMethodSupercriticalAirfoilBased" data-year="2022">
+            <span class="pub-title">An Inverse Design Method for Supercritical Airfoil Based on Conditional Generative Models</span>
+            <span class="pub-authors">Jing Wang, Runze Li, <strong class="pub-author-self">Cheng He</strong>, Haixin Chen, Ran Cheng, Chen Zhai, Miao Zhang.</span>
+            <span class="pub-meta"><span class="pub-venue">Chinese Journal of Aeronautics</span>, 35(3), 62-74, 2022.</span>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-award" href="https://mp.weixin.qq.com/s/elB032Y5J403TWUokYKITg" target="_blank" rel="noopener noreferrer">CAJ 2021-2024 High-impact Paper</a></div>
+          </li>
+          <li class="pub-entry" data-cite="DGEA" data-year="2022">
             <span class="pub-title">Adaptive Offspring Generation for Evolutionary Large-Scale Multiobjective Optimization</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ran Cheng*, Danial Yazdani.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Systems, Man and Cybernetics: Systems</span>, 52(2), 786-798, 2022. <span class="pub-highlight">(ESI Highly Cited Paper)</span></span>
               <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/DGEA_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a><a class="pub-link pub-link-code" href="assets/code/DGEA_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a></div>
           </li>
-          <li class="pub-entry" data-year="2022">
+          <li class="pub-entry" data-cite="Li2022FastSamplingBasedEvolutionaryAlgorithmMillion" data-year="2022">
             <span class="pub-title">A Fast Sampling-Based Evolutionary Algorithm for Million-Dimensional Multiobjective Optimization</span>
             <span class="pub-authors">Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Ran Cheng, Hongbin Li, Linqiang Pan*, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 75, 101181, 2022.</span>
           </li>
-          <li class="pub-entry" data-year="2022">
+          <li class="pub-entry" data-cite="Huang2022AdaptiveMultiobjectiveEvolutionaryAlgorithmLargeScale" data-year="2022">
             <span class="pub-title">Adaptive Multiobjective Evolutionary Algorithm for Large-Scale Transformer Ratio Error Estimation</span>
             <span class="pub-authors">Changwu Huang, Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Ran Cheng, Xin Yao.</span>
             <span class="pub-meta"><span class="pub-venue">Memetic Computing</span>, 14, 237-251, 2022.</span>
           </li>
-          <li class="pub-entry" data-year="2022">
+          <li class="pub-entry" data-cite="Huang2022SoloGANMultiDomainMultimodalUnpairedImage" data-year="2022">
             <span class="pub-title">SoloGAN: Multi-domain Multimodal Unpaired Image-to-Image Translation via a Single Generative Adversarial Network</span>
             <span class="pub-authors">Shihua Huang, <strong class="pub-author-self">Cheng He</strong>, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Artificial Intelligence</span>, 3(5), 722-737, 2022.</span>
           </li>
-          <li class="pub-entry" data-year="2022">
+          <li class="pub-entry" data-cite="ADPSO" data-year="2022">
             <span class="pub-title">Adaptive Dropout for High-dimensional Expensive Multiobjective Optimization</span>
             <span class="pub-authors">Jianqing Lin, <strong class="pub-author-self">Cheng He</strong>, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">Complex &amp; Intelligent Systems</span>, 8, 271-285, 2022.</span>
           </li>
-          <li class="pub-entry" data-year="2022">
+          <li class="pub-entry" data-cite="Yazdani2022AdaptiveControlSubPopulationsEvolutionaryDynamic" data-year="2022">
             <span class="pub-title">Adaptive Control of Sub-Populations in Evolutionary Dynamic Optimization</span>
             <span class="pub-authors">Danial Yazdani, Ran Cheng*, <strong class="pub-author-self">Cheng He</strong>, Jurgen Branke.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Cybernetics</span>, 52(7), 6476-6489, 2022.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2021</span></li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-year-marker" id="journals-2021" aria-hidden="true"><span class="pub-year-label">2021</span></li>
+          <li class="pub-entry" data-cite="POCEA" data-year="2021">
             <span class="pub-title">Paired Offspring Generation for Constrained Large-Scale Multiobjective Optimization</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ran Cheng*, Ye Tian, Xingyi Zhang, Kay Chen Tan, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 25(3), 448-462, 2021.</span>
               <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/POCEA_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a></div>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="GMOEA" data-year="2021">
             <span class="pub-title">Evolutionary Multiobjective Optimization Driven by Generative Adversarial Networks (GANs)</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Shihua Huang, Ran Cheng*, Kay Chen Tan, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Cybernetics</span>, 51(6), 3129-3142, 2021.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/GMOEA_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a><a class="pub-link pub-link-poster" href="assets/pdf/GMOEA_poster.pdf" target="_blank" rel="noopener noreferrer">Poster</a><a class="pub-link pub-link-ppt" href="assets/pdf/GMOEA.pdf" target="_blank" rel="noopener noreferrer">PPT</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a href="research/gmoea.html">Overview</a><a class="pub-link pub-link-code" href="assets/code/GMOEA_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a><a class="pub-link pub-link-poster" href="assets/pdf/GMOEA_poster.pdf" target="_blank" rel="noopener noreferrer">Poster PDF</a><a class="pub-link pub-link-ppt" href="assets/pdf/GMOEA.pdf" target="_blank" rel="noopener noreferrer">Slides</a></div>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="ENAS" data-year="2021">
             <span class="pub-title">Efficient Evolutionary Neural Architecture Search by Modular Inheritable Crossover</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Hao Tan, Shihua Huang, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 64, 100894, 2021.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="RWE" data-year="2021">
             <span class="pub-title">Accelerating Multi-objective Neural Architecture Search by Random-weight Evaluation</span>
             <span class="pub-authors">Shengran Hu, Ran Cheng, <strong class="pub-author-self">Cheng He</strong>, Zhichao Lu, Jing Wang, Miao Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">Complex &amp; Intelligent Systems</span>, 1-10, 2021.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="app-VAE" data-year="2021">
             <span class="pub-title">Flow Field Prediction of Supercritical Airfoils via Variational Autoencoder-Based Deep Learning Framework</span>
             <span class="pub-authors">Jing Wang, <strong class="pub-author-self">Cheng He</strong>, Runze Li, Haixin Chen, Chen Zhai, Miao Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">Physics of Fluids</span>, 33(8): 086108, 2021.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="LSMOP-survey" data-year="2021">
             <span class="pub-title">Evolutionary Large-Scale Multi-objective Optimization: A Survey</span>
             <span class="pub-authors">Ye Tian, Langchun Si, Xingyi Zhang*, Ran Cheng, <strong class="pub-author-self">Cheng He</strong>, Kay Chen Tan, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">ACM Computing Surveys</span>, 54(8), 1-34, 2021. <span class="pub-highlight">(ESI Highly Cited Paper)</span></span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="WOS:000732261300001" data-year="2021">
             <span class="pub-title">A Gradient-guided Evolutionary Approach to Training Deep Neural Networks</span>
             <span class="pub-authors">Shangshang Yang, Tian Ye, <strong class="pub-author-self">Cheng He</strong>, Xingyi Zhang, Tan Kay Chen, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Neural Networks and Learning Systems</span>, 33(9), 4861-4875, 2021.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="PNSGAII" data-year="2021">
             <span class="pub-title">Pioneer Selection for Evolutionary Multiobjective Optimization with Discontinuous Feasible Region</span>
             <span class="pub-authors">Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Wenting Xu, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 65, 100932, 2021.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="KTA2" data-year="2021">
             <span class="pub-title">A Kriging-Assisted Two-Archive Evolutionary Algorithm for Expensive Many-Objective Optimization</span>
             <span class="pub-authors">Zhenshou Song, Handing Wang, <strong class="pub-author-self">Cheng He</strong>, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 25(6), 1013-1027, 2021. <span class="pub-highlight">(ESI Highly Cited Paper)</span></span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="MRML" data-year="2021">
             <span class="pub-title">Manifold Learning Inspired Mating Restriction for Evolutionary Multi-Objective Optimization with Complicated Pareto Sets</span>
             <span class="pub-authors">Linqiang Pan, Lianghao Li, Ran Cheng, <strong class="pub-author-self">Cheng He*</strong>, Kay Chen Tan.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Cybernetics</span>, 51(6), 3325-3337, 2021.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2020</span></li>
-          <li class="pub-entry" data-year="2020">
+          <li class="pub-year-marker" id="journals-2020" aria-hidden="true"><span class="pub-year-label">2020</span></li>
+          <li class="pub-entry" data-cite="TREE" data-year="2020">
             <span class="pub-title">Evolutionary Large-Scale Multiobjective Optimization for Ratio Error Estimation of Voltage Transformers</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ran Cheng*, Chuanji Zhang, Ye Tian, Qin Chen, Xin Yao.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 24(5), 868-881, 2020.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/TREE_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a href="research/tree.html">Overview</a><a class="pub-link pub-link-code" href="assets/code/TREE_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a></div>
           </li>
-          <li class="pub-entry" data-year="2020">
+          <li class="pub-entry" data-cite="DDMOP" data-year="2020">
             <span class="pub-title">A Repository of Real-World Datasets for Data-Driven Evolutionary Multiobjective Optimization</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ye Tian, Handing Wang, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">Complex &amp; Intelligent Systems</span>, 6, 189-197, 2020.</span>
               <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/DDMOP_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a></div>
           </li>
-          <li class="pub-entry" data-year="2020">
+          <li class="pub-entry" data-cite="ARSBX" data-year="2020">
             <span class="pub-title">Adaptive Simulated Binary Crossover for Rotated Multi-Objective Optimization</span>
             <span class="pub-authors">Linqiang Pan, Wenting Xu, Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Ran Cheng.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 60, 100759, 2020.</span>
           </li>
-          <li class="pub-entry" data-year="2020">
+          <li class="pub-entry" data-cite="CPNSGAII" data-year="2020">
             <span class="pub-title">Reformulating Preferences into Constraints for Evolutionary Multi- and Many-Objective Optimization</span>
             <span class="pub-authors">Zhanglu Hou, <strong class="pub-author-self">Cheng He</strong>, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">Information Sciences</span>, 51(6), 541, 1-15, 2020.</span>
           </li>
-          <li class="pub-entry" data-year="2020">
+          <li class="pub-entry" data-cite="Kong2020ConstructingAutomaticDiagnosisSeverityClassificationModel" data-year="2020">
             <span class="pub-title">Constructing an Automatic Diagnosis and Severity-Classification Model for Acromegaly Using Facial Photographs by Deep Learning</span>
             <span class="pub-authors">Yanguo Kong*, Xiangyi Kong*, <strong class="pub-author-self">Cheng He</strong>, Changsong Liu, Liting Wang, Lijuan Su, Jun Gao, Qi Guo, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">Journal of Hematology &amp; Oncology</span>, 13(1): 1-4, 2020.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2019</span></li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-year-marker" id="journals-2019" aria-hidden="true"><span class="pub-year-label">2019</span></li>
+          <li class="pub-entry" data-cite="LSMOF" data-year="2019">
             <span class="pub-title">Accelerating Large-scale Multiobjective Optimization via Problem Reformulation</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Lianghao Li, Ye Tian, Xingyi Zhang, Ran Cheng, Yaochu Jin, Xin Yao.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 23(6), 949-961, 2019. <span class="pub-highlight">(ESI Highly Cited Paper)</span></span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/LSMOF_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a><a class="pub-link pub-link-poster" href="assets/pdf/LSMOF_poster.pdf" target="_blank" rel="noopener noreferrer">Poster</a><a class="pub-link pub-link-code" href="assets/code/LSMOF_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a href="research/lsmof.html">Overview</a><a class="pub-link pub-link-code" href="assets/code/LSMOF_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a><a class="pub-link pub-link-poster" href="assets/pdf/LSMOF_poster.pdf" target="_blank" rel="noopener noreferrer">Poster PDF</a><a class="pub-link pub-link-code" href="assets/code/LSMOF_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a></div>
           </li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-entry" data-cite="LILTL" data-year="2019">
             <span class="pub-title">Switching Ripple Suppressor Design of the Grid-Connected Inverters: A Perspective of Many-Objective Optimization with Constraints Handling</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Zhixiong Zhang, Jie Ye, Jinbang Xu, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 44, 293-303, 2019.</span>
               <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/cRSEA_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a></div>
           </li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-entry" data-cite="SdEA" data-year="2019">
             <span class="pub-title">A Subregion Division-Based Evolutionary Algorithm with Effective Mating Selection for Many-Objective Optimization</span>
             <span class="pub-authors">Linqiang Pan, Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Kay Chen Tan.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Cybernetics</span>, 50(8), 3477-3490, 2019.</span>
           </li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-entry" data-cite="MSEA" data-year="2019">
             <span class="pub-title">A Multi-Stage Evolutionary Algorithm for Better Diversity Preservation in Multi-Objective Optimization</span>
             <span class="pub-authors">Ye Tian, <strong class="pub-author-self">Cheng He</strong>, Ran Cheng, Xingyi Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Systems, Man and Cybernetics: Systems</span>, 51(9), 5880-5894, 2019.</span>
           </li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-entry" data-cite="CSEA" data-year="2019">
             <span class="pub-title">A Classification-Based Surrogate-Assisted Evolutionary Algorithm for Expensive Many-Objective Optimization</span>
             <span class="pub-authors">Linqiang Pan, <strong class="pub-author-self">Cheng He</strong>, Ye Tian, Handing Wang, Xingyi Zhang, Yaochu Jin*.</span>
-            <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 23(1), 74-88, 2019. <span class="pub-highlight">(ESI Highly Cited Paper)</span></span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/CSEA_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a><a class="pub-link pub-link-code" href="assets/code/CSEA_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a><a class="pub-link pub-link-ppt" href="assets/pdf/CSEA.pdf" target="_blank" rel="noopener noreferrer">PPT</a></div>
+            <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Evolutionary Computation</span>, 23(1), 74-88, 2019. First published online in 2018. <span class="pub-highlight">(ESI Highly Cited Paper)</span></span>
+              <div class="pub-links" aria-label="Publication resources"><a href="research/csea.html">Overview</a><a class="pub-link pub-link-code" href="assets/code/CSEA_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a><a class="pub-link pub-link-code" href="assets/code/CSEA_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a><a class="pub-link pub-link-ppt" href="assets/pdf/CSEA.pdf" target="_blank" rel="noopener noreferrer">Slides</a></div>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2018</span></li>
-          <li class="pub-entry" data-year="2018">
+          <li class="pub-year-marker" id="journals-2018" aria-hidden="true"><span class="pub-year-label">2018</span></li>
+          <li class="pub-entry" data-cite="GM-MOEA" data-year="2018">
             <span class="pub-title">Guiding Evolutionary Multiobjective Optimization with Generic Front Modeling</span>
             <span class="pub-authors">Ye Tian, Xingyi Zhang*, Ran Cheng*, <strong class="pub-author-self">Cheng He</strong>, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Transactions on Cybernetics</span>, 50(3), 1106-1119, 2018.</span>
           </li>
-          <li class="pub-entry" data-year="2018">
+          <li class="pub-entry" data-cite="MBEA" data-year="2018">
             <span class="pub-title">Model-based Evolutionary Algorithms: A Short Survey</span>
             <span class="pub-authors">Ran Cheng*, <strong class="pub-author-self">Cheng He</strong>, Yaochu Jin, Xin Yao.</span>
             <span class="pub-meta"><span class="pub-venue">Complex &amp; Intelligent Systems</span>, 4(4), 283-292, 2018.</span>
           </li>
-          <li class="pub-entry" data-year="2018">
+          <li class="pub-entry" data-cite="Dong2018TissuePSystemBasedEvolutionaryAlgorithm" data-year="2018">
             <span class="pub-title">A Tissue P System Based Evolutionary Algorithm for Multi-Objective VRPTW</span>
             <span class="pub-authors">Wenbo Dong, Kang Zhou, Huaqing Qi, <strong class="pub-author-self">Cheng He</strong>, Jun Zhang*.</span>
             <span class="pub-meta"><span class="pub-venue">Swarm and Evolutionary Computation</span>, 39, 310-322, 2018.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2017</span></li>
-          <li class="pub-entry" data-year="2017">
+          <li class="pub-year-marker" id="journals-2017" aria-hidden="true"><span class="pub-year-label">2017</span></li>
+          <li class="pub-entry" data-cite="RSEA" data-year="2017">
             <span class="pub-title">A Radial Space Division Based Evolutionary Algorithm for Many-Objective Optimization</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ye Tian, Yaochu Jin, Xingyi Zhang, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">Applied Soft Computing</span>, 61, 603-621, 2017.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/RSEA_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a><a class="pub-link pub-link-code" href="assets/code/RSEA_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a><a class="pub-link pub-link-ppt" href="assets/pdf/RSEA.pdf" target="_blank" rel="noopener noreferrer">PPT</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-code" href="assets/code/RSEA_m.zip" target="_blank" rel="noopener noreferrer">Code: MATLAB</a><a class="pub-link pub-link-code" href="assets/code/RSEA_py.zip" target="_blank" rel="noopener noreferrer">Code: Python</a><a class="pub-link pub-link-ppt" href="assets/pdf/RSEA.pdf" target="_blank" rel="noopener noreferrer">Slides</a></div>
           </li>
-          <li class="pub-entry" data-year="2017">
+          <li class="pub-entry" data-cite="RdEA" data-year="2017">
             <span class="pub-title">A Region Division Based Diversity Maintaining Approach for Many-Objective Optimization</span>
             <span class="pub-authors">Linqiang Pan, <strong class="pub-author-self">Cheng He</strong>, Ye Tian, Yansen Su, Xingyi Zhang*.</span>
             <span class="pub-meta"><span class="pub-venue">Integrated Computer-Aided Engineering</span>, 24(3), 279-296, 2017.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2015</span></li>
-          <li class="pub-entry" data-year="2015">
+          <li class="pub-year-marker" id="journals-2015" aria-hidden="true"><span class="pub-year-label">2015</span></li>
+          <li class="pub-entry" data-cite="Chen2015NovelThermodynamicModelTemperatureControlMethod" data-year="2015">
             <span class="pub-title">A Novel Thermodynamic Model and Temperature Control Method of Laser Soldering Systems</span>
             <span class="pub-authors">Zhihua Chen, <strong class="pub-author-self">Cheng He</strong>, Ying Zheng, Xiaolong Shi, Tao Song*.</span>
             <span class="pub-meta"><span class="pub-venue">Mathematical Problems in Engineering</span>, 2015.</span>
@@ -469,18 +472,18 @@
           <span class="pub-count">2</span>
         </div>
         <ol class="pub-list">
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2026</span></li>
-          <li class="pub-entry" data-year="2026">
+          <li class="pub-year-marker" id="preprints-2026" aria-hidden="true"><span class="pub-year-label">2026</span></li>
+          <li class="pub-entry" data-cite="Yan2026EvolutionaryMultiScaleSpatiotemporalModelingPredictive" data-year="2026">
             <span class="pub-title">Evolutionary Multi-scale Spatiotemporal Modeling for Predictive Maintenance of Capacitor Voltage Transformers in Smart Grids</span>
             <span class="pub-authors">Xin Yan, <strong class="pub-author-self">Cheng He</strong>, Yonglin He, Chuanji Zhang, Hongbin Li, Yaochu Jin.</span>
             <span class="pub-meta"><span class="pub-venue">SSRN Electronic Journal</span>, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.2139/ssrn.6689270" target="_blank" rel="noopener noreferrer">DOI: 10.2139/ssrn.6689270</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.2139/ssrn.6689270" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.2139/ssrn.6689270" title="10.2139/ssrn.6689270">DOI<span>: 10.2139/ssrn.6689270</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2026">
+          <li class="pub-entry" data-cite="Gao2026OnlineMeasurementErrorEvaluationInstrumentTransformers" data-year="2026">
             <span class="pub-title">Online Measurement Error Evaluation of Instrument Transformers under Renewable Power Fluctuations</span>
             <span class="pub-authors">Zihan Gao, <strong class="pub-author-self">Cheng He</strong>, Chuanji Zhang, Cheng Cheng, Tianfu Huang, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">SSRN Electronic Journal</span>, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.2139/ssrn.7243282" target="_blank" rel="noopener noreferrer">DOI: 10.2139/ssrn.7243282</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.2139/ssrn.7243282" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.2139/ssrn.7243282" title="10.2139/ssrn.7243282">DOI<span>: 10.2139/ssrn.7243282</span></a></div>
           </li>
         </ol>
       </section>
@@ -491,205 +494,193 @@
           <span class="pub-count">32</span>
         </div>
         <ol class="pub-list">
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2026</span></li>
-          <li class="pub-entry" data-year="2026">
+          <li class="pub-year-marker" id="conferences-2026" aria-hidden="true"><span class="pub-year-label">2026</span></li>
+          <li class="pub-entry" data-cite="He2026OnlineStateEvaluationMethodNonContact" data-year="2026">
             <span class="pub-title">Online State Evaluation Method for Non-contact Current Sensors in Conductor Tilt Scenarios</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Chengyi Zhang, Chaojun Ma, Weiye Li, Chuanji Zhang*.</span>
             <span class="pub-meta"><span class="pub-venue">Lecture Notes in Electrical Engineering</span>, 229-240, 2026.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-95-6837-6_24" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-981-95-6837-6_24</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-95-6837-6_24" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1007/978-981-95-6837-6_24" title="10.1007/978-981-95-6837-6_24">DOI<span>: 10.1007/978-981-95-6837-6_24</span></a></div>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2025</span></li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-year-marker" id="conferences-2025" aria-hidden="true"><span class="pub-year-label">2025</span></li>
+          <li class="pub-entry" data-cite="Du2025LightweightPredictionMethodBiasesCapacitorVoltage" data-year="2025">
             <span class="pub-title">A Lightweight Prediction Method for Biases in Capacitor Voltage Transformers Calibration</span>
             <span class="pub-authors">Junchi Du, Chuanji Zhang, Zihan Gao, Jing Fang, <strong class="pub-author-self">Cheng He</strong>, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">2025 4th International Conference on Energy Internet and Power Systems (ICEIPS)</span>, 284-289, 2025. <span class="pub-highlight">[Best Paper Award]</span></span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/ICEIPS67524.2025.11381009" target="_blank" rel="noopener noreferrer">DOI: 10.1109/ICEIPS67524.2025.11381009</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/ICEIPS67524.2025.11381009" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/ICEIPS67524.2025.11381009" title="10.1109/ICEIPS67524.2025.11381009">DOI<span>: 10.1109/ICEIPS67524.2025.11381009</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Wang2025NonContactVoltageMeasurementHighVoltage" data-year="2025">
             <span class="pub-title">Non-contact Voltage Measurement for High-voltage Transmission Systems Driven by Graph Convolutional Networks</span>
             <span class="pub-authors">Zhen Wang, Lingyu Zhao, Xin Yan, Ruiming Yuan, <strong class="pub-author-self">Cheng He</strong>.</span>
             <span class="pub-meta"><span class="pub-venue">2025 7th International Conference on Data-driven Optimization of Complex Systems (DOCS)</span>, 18-24, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/DOCS67533.2025.11200711" target="_blank" rel="noopener noreferrer">DOI: 10.1109/DOCS67533.2025.11200711</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/DOCS67533.2025.11200711" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/DOCS67533.2025.11200711" title="10.1109/DOCS67533.2025.11200711">DOI<span>: 10.1109/DOCS67533.2025.11200711</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Tian2025EvolutionaryAsynchronousOptimizationNovelOptimizationParadigm" data-year="2025">
             <span class="pub-title">Evolutionary Asynchronous Optimization—A Novel Optimization Paradigm for Non-contact Voltage Measurement</span>
             <span class="pub-authors">Ye Tian#, <strong class="pub-author-self">Cheng He#</strong>, Endi Cao, Yonglin He, Xingyi Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">2025 IEEE Congress on Evolutionary Computation (CEC)</span>, 1-9, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC65147.2025.11043101" target="_blank" rel="noopener noreferrer">DOI: 10.1109/CEC65147.2025.11043101</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC65147.2025.11043101" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/CEC65147.2025.11043101" title="10.1109/CEC65147.2025.11043101">DOI<span>: 10.1109/CEC65147.2025.11043101</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Geng2025SurrogateModelsAreNotNecessaryBlack" data-year="2025">
             <span class="pub-title">Surrogate Models are not Necessary for Black-Box Expensive Optimization</span>
             <span class="pub-authors">Hongxiang Geng, Ye Tian*, Shangshang Yang, Xingyi Zhang, <strong class="pub-author-self">Cheng He</strong>.</span>
             <span class="pub-meta"><span class="pub-venue">2025 IEEE Congress on Evolutionary Computation (CEC)</span>, 1-9, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC65147.2025.11043074" target="_blank" rel="noopener noreferrer">DOI: 10.1109/CEC65147.2025.11043074</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC65147.2025.11043074" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/CEC65147.2025.11043074" title="10.1109/CEC65147.2025.11043074">DOI<span>: 10.1109/CEC65147.2025.11043074</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Gu2025PerformanceStudySurrogateAssistedLargeScale" data-year="2025">
             <span class="pub-title">A Performance Study of Surrogate-Assisted Large-scale Multiobjective Evolutionary Algorithms on GLSMOP Test Suite</span>
             <span class="pub-authors">Haoran Gu, <strong class="pub-author-self">Cheng He</strong>, Handing Wang*.</span>
             <span class="pub-meta"><span class="pub-venue">2025 IEEE Congress on Evolutionary Computation (CEC)</span>, 1-8, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC65147.2025.11043099" target="_blank" rel="noopener noreferrer">DOI: 10.1109/CEC65147.2025.11043099</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC65147.2025.11043099" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/CEC65147.2025.11043099" title="10.1109/CEC65147.2025.11043099">DOI<span>: 10.1109/CEC65147.2025.11043099</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Yan2025GenericNonPeriodicAnomalyDetectionMethod" data-year="2025">
             <span class="pub-title">A Generic Non-Periodic Anomaly Detection Method for Secondary Circuits of Voltage Transformers</span>
             <span class="pub-authors">Xin Yan, Ruiming Yuan, Ziqin Gao, Hongbin Li, Chuanji Zhang, <strong class="pub-author-self">Cheng He*</strong>.</span>
             <span class="pub-meta"><span class="pub-venue">Communications in Computer and Information Science</span>, 178-188, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-96-9585-0_15" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-981-96-9585-0_15</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-96-9585-0_15" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1007/978-981-96-9585-0_15" title="10.1007/978-981-96-9585-0_15">DOI<span>: 10.1007/978-981-96-9585-0_15</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2025">
+          <li class="pub-entry" data-cite="Fang2025AnomalyDiagnosisDielectricLossCapacitorVoltage" data-year="2025">
             <span class="pub-title">Anomaly Diagnosis of Dielectric Loss in Capacitor Voltage Transformer by Phase Angle Error</span>
             <span class="pub-authors">Jing Fang, Ruiming Yuan, Ziqin Gao, Panpan Guo*, <strong class="pub-author-self">Cheng He</strong>, Chuanji Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">Communications in Computer and Information Science</span>, 189-204, 2025.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-96-9585-0_16" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-981-96-9585-0_16</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-96-9585-0_16" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1007/978-981-96-9585-0_16" title="10.1007/978-981-96-9585-0_16">DOI<span>: 10.1007/978-981-96-9585-0_16</span></a></div>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2024</span></li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-year-marker" id="conferences-2024" aria-hidden="true"><span class="pub-year-label">2024</span></li>
+          <li class="pub-entry" data-cite="Cheng2024OnlineMethodMonitoringMeasurementErrorsCurrent" data-year="2024">
             <span class="pub-title">An Online Method for Monitoring Measurement Errors in Current Transformers Based on Outlier Detection and Optimization</span>
             <span class="pub-authors">Cheng Cheng, Chuanji Zhang, Panpan Guo, <strong class="pub-author-self">Cheng He</strong>, Heng Zheng, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">2024 8th International Conference on Power Energy Systems and Applications (ICoPESA)</span>, 205-210, 2024.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/ICoPESA61191.2024.10743824" target="_blank" rel="noopener noreferrer">DOI: 10.1109/ICoPESA61191.2024.10743824</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/ICoPESA61191.2024.10743824" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/ICoPESA61191.2024.10743824" title="10.1109/ICoPESA61191.2024.10743824">DOI<span>: 10.1109/ICoPESA61191.2024.10743824</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-entry" data-cite="Gao2024BalancingConvergenceDiversityMetaHeuristicsCalibration" data-year="2024">
             <span class="pub-title">Balancing Convergence and Diversity in Meta-Heuristics for Calibration of Instrument Transformers</span>
             <span class="pub-authors">Zihan Gao, <strong class="pub-author-self">Cheng He*</strong>, Chuanji Zhang, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">2024 IEEE Congress on Evolutionary Computation (CEC)</span>, 1-8, 2024.</span>
           </li>
-          <li class="pub-entry" data-year="2024">
+          <li class="pub-entry" data-cite="Lin2024ReferenceVectorGuidedVariablesSelectionExpensive" data-year="2024">
             <span class="pub-title">Reference Vector Guided Variables Selection for Expensive Large-Scale Multiobjective Optimization</span>
             <span class="pub-authors">Jianqing Lin, <strong class="pub-author-self">Cheng He</strong>, Xueming Liu, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">2024 IEEE Congress on Evolutionary Computation (CEC)</span>, 1-8, 2024.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC60901.2024.10611889" target="_blank" rel="noopener noreferrer">DOI: 10.1109/CEC60901.2024.10611889</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1109/CEC60901.2024.10611889" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1109/CEC60901.2024.10611889" title="10.1109/CEC60901.2024.10611889">DOI<span>: 10.1109/CEC60901.2024.10611889</span></a></div>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2023</span></li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-year-marker" id="conferences-2023" aria-hidden="true"><span class="pub-year-label">2023</span></li>
+          <li class="pub-entry" data-cite="He2023LongShortTermMemoryNetworkAssisted" data-year="2023">
             <span class="pub-title">Long Short-Term Memory Network Assisted Evolutionary Algorithm for Computational Expensive Multiobjective Optimization</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Hongbin Li*, Jianqing Lin, Zhichao Lu.</span>
             <span class="pub-meta"><span class="pub-venue">2023 IEEE Symposium Series on Computational Intelligence (IEEE-SSCI)</span>, 972-978, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="Ma2023MagneticSensorArrayBasedContactlessCurrent" data-year="2023">
             <span class="pub-title">Magnetic Sensor Array-based Contactless Current Measurement for Multiconductor Systems Using Knowledge-Assisted Evolutionary Algorithm</span>
             <span class="pub-authors">Chaojun Ma, Yingying Xu, Qing Chen, Yang Jiao, Zeming Qu, <strong class="pub-author-self">Cheng He*</strong>.</span>
             <span class="pub-meta"><span class="pub-venue">2023 IEEE Industry Applications Society Annual Meeting (IEEE-IAS)</span>, 1-10, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="Yan2023VoltageTransformerAnomalyDetectionUsingLSTM" data-year="2023">
             <span class="pub-title">Voltage Transformer Anomaly Detection Using LSTM Based Autoencoder</span>
             <span class="pub-authors">Xin Yan, <strong class="pub-author-self">Cheng He*</strong>, Jing Yin, Chuanji Zhang, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">The 5th International Conference on Data-driven Optimization of Complex Systems (DOCS-2023)</span>, 1-6, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="Gao2023OnlineCalibrationInstrumentTransformersConsideringTime" data-year="2023">
             <span class="pub-title">Online Calibration of Instrument Transformers Considering the Time-Varying Impedance of Transmission Lines</span>
             <span class="pub-authors">Zihan Gao, Chuanji Zhang*, Cheng Cheng, <strong class="pub-author-self">Cheng He*</strong>, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">The 5th International Conference on Data-driven Optimization of Complex Systems (DOCS-2023)</span>, 1-6, 2023.</span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="Li2023TwoArchiveBasedCompetitiveSwarmOptimizer" data-year="2023">
             <span class="pub-title">Two-Archive-Based Competitive Swarm Optimizer for Constrained Multiobjective Optimization</span>
             <span class="pub-authors">Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Jianqing Lin, Linqiang Pan.</span>
             <span class="pub-meta"><span class="pub-venue">The 5th International Conference on Data-driven Optimization of Complex Systems (DOCS-2023)</span>, 1-6, 2023. <span class="pub-highlight">[Best Student Paper Award]</span></span>
           </li>
-          <li class="pub-entry" data-year="2023">
+          <li class="pub-entry" data-cite="He2023ImpactSpatialEncodingMethodsOnDifferential" data-year="2023">
             <span class="pub-title">Impact of Spatial Encoding Methods on Differential Evolution: A Case Study on Non-contact Current Measurement</span>
             <span class="pub-authors">Yonglin He, You Wu, <strong class="pub-author-self">Cheng He*</strong>, Hongbin Li, Chaojun Ma*.</span>
             <span class="pub-meta"><span class="pub-venue">The 5th International Conference on Data-driven Optimization of Complex Systems (DOCS-2023)</span>, 1-6, 2023.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2022</span></li>
-          <li class="pub-entry" data-year="2022">
+          <li class="pub-year-marker" id="conferences-2022" aria-hidden="true"><span class="pub-year-label">2022</span></li>
+          <li class="pub-entry" data-cite="Li2022ComparisonLargeScaleMOEAsInformedInitialization" data-year="2022">
             <span class="pub-title">A Comparison of Large-Scale MOEAs with Informed Initialization for Voltage Transformer Ratio Error Estimation</span>
             <span class="pub-authors">Lianghao Li*, <strong class="pub-author-self">Cheng He</strong>, Hongbin Li.</span>
             <span class="pub-meta"><span class="pub-venue">17th International Conference on Bio-Inspired Computing: Theories and Applications (BIC-TA)</span>, 23(6): 222-232, 2022.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2021</span></li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-year-marker" id="conferences-2021" aria-hidden="true"><span class="pub-year-label">2021</span></li>
+          <li class="pub-entry" data-cite="Huang2021FaPNFeatureAlignedPyramidNetworkDense" data-year="2021">
             <span class="pub-title">FaPN: Feature-Aligned Pyramid Network for Dense Image Prediction</span>
             <span class="pub-authors">Shihua Huang, Zhichao Lu, Ran Cheng, <strong class="pub-author-self">Cheng He</strong>.</span>
             <span class="pub-meta"><span class="pub-venue">Proceedings of the IEEE/CVF International Conference on Computer Vision</span>, 2021: 864-873.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="Li2021LargeScaleMultiobjectiveOptimizationViaProblem" data-year="2021">
             <span class="pub-title">Large-Scale Multiobjective Optimization via Problem Decomposition and Reformulation</span>
             <span class="pub-authors">Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Ran Cheng, Linqiang Pan*.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Congress on Evolutionary Computation (CEC)</span>, 23(6): 949-961, 2021.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="He2021PopulationSizingEvolutionaryLargeScaleMultiobjective" data-year="2021">
             <span class="pub-title">Population Sizing of Evolutionary Large-Scale Multiobjective Optimization</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ran Cheng.</span>
             <span class="pub-meta"><span class="pub-venue">Evolutionary Multi-Criterion Optimization (EMO)</span>, 2021: 41-52.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="Li2021ManifoldLearningInspiredMatingRestrictionEvolutionary" data-year="2021">
             <span class="pub-title">Manifold Learning Inspired Mating Restriction for Evolutionary Constrained Multiobjective Optimization</span>
             <span class="pub-authors">Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Ran Cheng, Linqiang Pan.</span>
             <span class="pub-meta"><span class="pub-venue">Evolutionary Multi-Criterion Optimization (EMO)</span>, 2021: 296-307.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="Huang2021OperatorAdaptedEvolutionaryLargeScaleMultiobjective" data-year="2021">
             <span class="pub-title">Operator-Adapted Evolutionary Large-Scale Multiobjective Optimization for Voltage Transformer Ratio Error Estimation</span>
             <span class="pub-authors">Changwu Huang, Lianghao Li, <strong class="pub-author-self">Cheng He*</strong>, Ran Cheng, Xin Yao.</span>
             <span class="pub-meta"><span class="pub-venue">Evolutionary Multi-Criterion Optimization (EMO)</span>, 2021: 672-683.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="Lin2021DimensionDropoutEvolutionaryHighDimensionalExpensive" data-year="2021">
             <span class="pub-title">Dimension Dropout for Evolutionary High-Dimensional Expensive Multiobjective Optimization</span>
             <span class="pub-authors">Jianqing Lin, <strong class="pub-author-self">Cheng He</strong>, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">Evolutionary Multi-Criterion Optimization (EMO)</span>, 2021: 567-579.</span>
           </li>
-          <li class="pub-entry" data-year="2021">
+          <li class="pub-entry" data-cite="Hu2021MultiObjectiveNeuralArchitectureSearchAlmost" data-year="2021">
             <span class="pub-title">Multi-objective Neural Architecture Search with Almost No Training</span>
             <span class="pub-authors">Shengran Hu, Ran Cheng*, <strong class="pub-author-self">Cheng He</strong>, Zhichao Lu.</span>
             <span class="pub-meta"><span class="pub-venue">Evolutionary Multi-Criterion Optimization (EMO)</span>, 2021: 492-503.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2020</span></li>
-          <li class="pub-entry" data-year="2020">
+          <li class="pub-year-marker" id="conferences-2020" aria-hidden="true"><span class="pub-year-label">2020</span></li>
+          <li class="pub-entry" data-cite="He2020IteratedProblemReformulationEvolutionaryLargeScale" data-year="2020">
             <span class="pub-title">Iterated Problem Reformulation for Evolutionary Large-Scale Multiobjective Optimization</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ran Cheng*, Ye Tian, Xingyi Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Congress on Evolutionary Computation (CEC)</span>, 2020: 1-8.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2019</span></li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-year-marker" id="conferences-2019" aria-hidden="true"><span class="pub-year-label">2019</span></li>
+          <li class="pub-entry" data-cite="He2019SurrogateAssistedExpensiveManyObjectiveOptimization" data-year="2019">
             <span class="pub-title">Surrogate-Assisted Expensive Many-Objective Optimization by Model Fusion</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Ran Cheng*, Yaochu Jin, Xin Yao.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Congress on Evolutionary Computation (CEC)</span>, 1672-1679, 2019.</span>
           </li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-entry" data-cite="Chen2019EfficientEvolutionaryDeepNeuralArchitectureSearch" data-year="2019">
             <span class="pub-title">Efficient Evolutionary Deep Neural Architecture Search (NAS) by Noisy Network Morphism Mutation</span>
             <span class="pub-authors">Yiming Chen, Tianci Pan, <strong class="pub-author-self">Cheng He*</strong>, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">International Conference on Bio-Inspired Computing: Theories and Applications</span>, 2019: 761-769.</span>
           </li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-entry" data-cite="Tan2019EfficientEvolutionaryNeuralArchitectureSearchNAS" data-year="2019">
             <span class="pub-title">Efficient Evolutionary Neural Architecture Search (NAS) by Modular Inheritable Crossover</span>
             <span class="pub-authors">Hao Tan, <strong class="pub-author-self">Cheng He*</strong>, Dexuan Tang, Ran Cheng*.</span>
             <span class="pub-meta"><span class="pub-venue">Evolutionary Multi-Criterion Optimization (EMO)</span>, 2019: 497-508. <span class="pub-highlight">[Best Paper Award]</span></span>
           </li>
-          <li class="pub-entry" data-year="2019">
+          <li class="pub-entry" data-cite="Wan2019HybridSurrogateAssistedEvolutionaryAlgorithmComputationally" data-year="2019">
             <span class="pub-title">A Hybrid Surrogate-Assisted Evolutionary Algorithm for Computationally Expensive Many-Objective Optimization</span>
             <span class="pub-authors">Kanzhen Wan, <strong class="pub-author-self">Cheng He</strong>, Auraham Camacho, Ke Shang, Ran Cheng, Hisao Ishibuchi*.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Congress on Evolutionary Computation (CEC)</span>, 2018-2025, 2019.</span>
           </li>
-          <li class="pub-year-marker" aria-hidden="true"><span class="pub-year-label">2016</span></li>
-          <li class="pub-entry" data-year="2016">
+          <li class="pub-year-marker" id="conferences-2016" aria-hidden="true"><span class="pub-year-label">2016</span></li>
+          <li class="pub-entry" data-cite="Dong2016MultiObjectiveOptimizationAlgorithmBasedOn" data-year="2016">
             <span class="pub-title">A Multi-objective Optimization Algorithm Based on Tissue P System for VRPTW</span>
             <span class="pub-authors">Weiwei Dong, Kai Zhou, Huan Qi, <strong class="pub-author-self">Cheng He</strong>, Jinhua Zhang, Baoyu Song.</span>
             <span class="pub-meta"><span class="pub-venue">Communications in Computer and Information Science</span>, 285-301, 2016.</span>
-              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-10-3614-9_35" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-981-10-3614-9_35</a></div>
+              <div class="pub-links" aria-label="Publication resources"><a class="pub-link pub-link-doi" href="https://doi.org/10.1007/978-981-10-3614-9_35" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1007/978-981-10-3614-9_35" title="10.1007/978-981-10-3614-9_35">DOI<span>: 10.1007/978-981-10-3614-9_35</span></a></div>
           </li>
-          <li class="pub-entry" data-year="2016">
+          <li class="pub-entry" data-cite="He2016ImprovedReferencePointSamplingMethodOn" data-year="2016">
             <span class="pub-title">An Improved Reference Point Sampling Method on Pareto Optimal Front</span>
             <span class="pub-authors"><strong class="pub-author-self">Cheng He</strong>, Linqiang Pan*, Hang Xu, Ye Tian, Xingyi Zhang.</span>
             <span class="pub-meta"><span class="pub-venue">IEEE Congress on Evolutionary Computation (CEC)</span>, 5230-5237, 2016.</span>
           </li>
         </ol>
       </section>
-
-    </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Cheng He, Huazhong University of Science and Technology.</p>
+    <span>&copy; 2026 Cheng He · Huazhong University of Science and Technology</span>
+    <a href="#main">Back to top</a>
   </footer>
-
-  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-    crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-    crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-    crossorigin="anonymous"></script>
 </body>
-
 </html>

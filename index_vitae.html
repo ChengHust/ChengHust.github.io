@@ -22,8 +22,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/id_clipart.png">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/id_clipart.png">
   <link rel="manifest" href="icons/site.webmanifest">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
   <link rel="stylesheet" type="text/css" href="index.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160123878-1"></script>
@@ -59,53 +57,30 @@
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="navbar navbar-expand-md navbar-light site-nav">
-      <a href="index.html" class="navbar-brand site-brand">Cheng He <span>何成</span></a>
-      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"
-        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarCollapse">
-        <div class="navbar-nav ml-auto">
-          <a href="index.html" class="nav-item nav-link">Home</a>
-          <a href="index_publication.html" class="nav-item nav-link">Publications</a>
-          <a href="index_vitae.html" class="nav-item nav-link active">Vitae</a>
-          <a href="https://www.chenghehust.com/SmartGrid.github.io/" class="nav-item nav-link" target="_blank" rel="noopener noreferrer">Smart Grid TF</a>
-        </div>
-      </div>
+    <a class="brand" href="index.html">Cheng He <span lang="zh">何成</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index_publication.html">Publications</a>
+      <a href="index_vitae.html" aria-current="page">Vitae</a>
+      <a href="https://www.chenghehust.com/SmartGrid.github.io/" target="_blank" rel="noopener noreferrer">Smart Grid TF</a>
     </nav>
   </header>
 
-  <main>
-    <section class="content-section vitae-page" aria-labelledby="vitae-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">Curriculum vitae</p>
-        <h1 id="vitae-title">Academic profile</h1>
-      </div>
-
-      <div class="vitae-profile vitae-profile-overview">
-        <a href="images/Cheng_He_Origin.jpg">
-          <img src="images/Cheng_He_Origin.jpg" alt="Profile photo of Cheng He">
-        </a>
+  <main id="main" class="vitae-page">
+      <div class="vitae-profile">
         <div>
-          <h2>Cheng He <span>何成</span></h2>
-          <p class="role">Associate Professor, Associate Head of Department</p>
-          <p class="affiliation">School of Electrical and Electronic Engineering, Huazhong University of Science and Technology</p>
-          <p class="vitae-summary">Artificial/Computational Intelligence for Electrical and Electronic Engineering.</p>
-          <div class="vitae-tags" aria-label="Research directions">
-            <span>Artificial/Computational Intelligence</span>
-            <span>Large-scale optimization</span>
-            <span>Electrical and Electronic Engineering</span>
-          </div>
-          <div class="v-links">
+          <h1 id="vitae-title">Cheng He <span lang="zh">何成</span></h1>
+          <p class="role">Associate Professor, Associate Head of Department<br>School of Electrical and Electronic Engineering<br>Huazhong University of Science and Technology</p>
+          <div class="links">
             <a href="https://scholar.google.com/citations?user=I28xMFQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a href="https://github.com/ChengHust" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://orcid.org/0000-0003-4218-8454" target="_blank" rel="me noopener noreferrer">ORCID</a>
+          <a href="https://github.com/ChengHust" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://orcid.org/0000-0003-4218-8454" target="_blank" rel="me noopener noreferrer">ORCID</a>
           </div>
         </div>
+        <a class="portrait" href="images/Cheng_He_Origin.jpg"><img src="images/Cheng_He_Origin.jpg" alt="Cheng He" width="106" height="132"></a>
       </div>
-
       <div class="vitae-shell">
         <div class="vitae-main">
           <section class="vitae-section vitae-timeline-section" aria-labelledby="experience-title">
@@ -119,7 +94,7 @@
                   <div>
                     <h3 class="vitae-timeline-institution">Huazhong University of Science and Technology</h3>
                     <p class="vitae-timeline-role"><strong>Associate Professor</strong></p>
-                    <p class="vitae-timeline-description">Artificial/Computational Intelligence for Electrical and Electronic Engineering.</p>
+                    <p class="vitae-timeline-description">Computational intelligence for electrical sensing and metrology.</p>
                   </div>
                   <img class="vitae-timeline-logo" src="images/hust.png" alt="HUST logo">
                 </div>
@@ -192,16 +167,24 @@
         </div>
 
         <aside class="vitae-support" aria-label="Supporting academic information">
+          <section class="vitae-section" aria-labelledby="service-title">
+            <h2 id="service-title">Academic Service</h2>
+            <ul class="vitae-support-list">
+              <li>Chair, <a href="https://www.chenghehust.com/SmartGrid.github.io/leadership.html">IEEE CIS Task Force on Smart Grid</a></li>
+              <li>IEEE Senior Member</li>
+            </ul>
+          </section>
+
           <section class="vitae-section" aria-labelledby="grants-title">
             <div class="section-heading compact">
               <h2 id="grants-title">Research Grants</h2>
             </div>
             <ul class="vitae-support-list">
               <li><strong>2022–2026:</strong> Error Mechanism, Mathematical Model, and Ratio Error Prediction of Measurement Devices based on Mass Data, <span class="role-tag">Co-PI</span>, National Key Research and Development Program of China.</li>
-              <li><strong>2020–2022:</strong> Computationally Expensive Large-Scale Multi-Objective Optimization Driven by Generative Learning, <span class="role-tag">PI</span>, National Science Foundation of China.</li>
+              <li><strong>2020–2022:</strong> Computationally Expensive Large-Scale Multi-Objective Optimization Driven by Generative Learning, <span class="role-tag">PI</span>, National Natural Science Foundation of China.</li>
               <li><strong>2020–2024:</strong> Deep Learning Applied to Aerofoil Design, <span class="role-tag">Co-PI</span>, China.</li>
               <li><strong>2020–2022:</strong> Evolutionary Computation Based Deep Neural Architecture Search for Microchips, <span class="role-tag">Co-PI</span>, China.</li>
-              <li><strong>2020–2022:</strong> Computational Intelligence based Error State Evaluating for Grouped Instrument Transformers: Key Technologies and Applications, <span class="role-tag">PI</span>, National Science Foundation of China.</li>
+              <li><strong>2020–2022:</strong> Computational Intelligence based Error State Evaluating for Grouped Instrument Transformers: Key Technologies and Applications, <span class="role-tag">PI</span>, National Natural Science Foundation of China.</li>
               <li><strong>2021–2022:</strong> Voltage Transformer Ratio Error Estimation Driven by Computational Intelligence, <span class="role-tag">PI</span>, Shenzhen.</li>
             </ul>
           </section>
@@ -211,8 +194,8 @@
               <h2 id="awards-title">Honors and Awards</h2>
             </div>
             <ul class="vitae-support-list">
-              <li><strong>2026:</strong> <a href="https://www.cis.org.cn/post/detail/110/7385" target="_blank" rel="noopener noreferrer">中国仪器仪表学会科学技术奖科技进步一等奖</a>（主要完成人之一）</li>
-              <li><strong>2022:</strong> <a href="https://www.cgcc.org.cn/tzgg/2/52194.html" target="_blank" rel="noopener noreferrer">2022中国商业联合会科学技术奖特等奖</a></li>
+              <li><strong>2026:</strong> <a href="https://www.cis.org.cn/post/detail/110/7385" target="_blank" rel="noopener noreferrer">First Prize for Science and Technology Progress, China Instrument and Control Society</a> (contributing team member) · <span lang="zh">中国仪器仪表学会科学技术奖科技进步一等奖</span></li>
+              <li><strong>2022:</strong> <a href="https://www.cgcc.org.cn/tzgg/2/52194.html" target="_blank" rel="noopener noreferrer">Grand Prize, China General Chamber of Commerce Science and Technology Awards</a> · <span lang="zh">中国商业联合会科学技术奖特等奖</span></li>
               <li><strong>2021:</strong> <a href="https://china.acm.org/awards-2021-SIGBIO.html" target="_blank" rel="noopener noreferrer">2021 ACM SIGBio Rising Star Award</a></li>
               <li><strong>2020:</strong> SUSTech the 6th Presidential Outstanding Postdoctoral Award</li>
               <li><strong>2019:</strong> <a href="https://www.springer.com/gp/book/9789811534249" target="_blank" rel="noopener noreferrer">The 14th International Conference on Bio-inspired Computing: Theories and Applications (BIC-TA 2019) Best Paper Award</a></li>
@@ -232,22 +215,11 @@
           </section>
         </aside>
       </div>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Cheng He, Huazhong University of Science and Technology.</p>
+    <span>&copy; 2026 Cheng He · Huazhong University of Science and Technology</span>
+    <a href="#main">Back to top</a>
   </footer>
-
-  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-    crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-    crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-    crossorigin="anonymous"></script>
 </body>
-
 </html>

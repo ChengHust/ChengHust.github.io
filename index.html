@@ -22,8 +22,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/id_clipart.png">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/id_clipart.png">
   <link rel="manifest" href="icons/site.webmanifest">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
   <link rel="stylesheet" type="text/css" href="index.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160123878-1"></script>
@@ -57,432 +55,252 @@
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="navbar navbar-expand-md navbar-light site-nav">
-      <a href="index.html" class="navbar-brand site-brand">Cheng He <span>何成</span></a>
-      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"
-        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarCollapse">
-        <div class="navbar-nav ml-auto">
-          <a href="index.html" class="nav-item nav-link active">Home</a>
-          <a href="index_publication.html" class="nav-item nav-link">Publications</a>
-          <a href="index_vitae.html" class="nav-item nav-link">Vitae</a>
-          <a href="https://www.chenghehust.com/SmartGrid.github.io/" class="nav-item nav-link" target="_blank" rel="noopener noreferrer">Smart Grid TF</a>
-        </div>
-      </div>
+    <a class="brand" href="index.html">Cheng He <span lang="zh">何成</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="index_publication.html">Publications</a>
+      <a href="index_vitae.html">Vitae</a>
+      <a href="https://www.chenghehust.com/SmartGrid.github.io/" target="_blank" rel="noopener noreferrer">Smart Grid TF</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero-section" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Cheng He <span>何成</span></h1>
-        <p class="hero-role">Associate Professor</p>
-        <p class="hero-affiliation">School of Electrical and Electronic Engineering, Huazhong University of Science and Technology</p>
-        <p class="hero-statement">
-          Artificial intelligence for trustworthy electrical sensing and metrology.
-        </p>
-        <p class="hero-summary">
-          Cheng He conducts research at the intersection of artificial intelligence and electrical engineering,
-          with a focus on intelligent sensing and condition assessment of power measurement equipment.
-          His work combines computational intelligence with electrical measurement models to study online
-          error evaluation, uncertainty propagation, fault diagnosis, and reliability prediction in electrical systems.
-        </p>
-        <div class="hero-actions" aria-label="Primary links">
-          <a class="button primary" href="index_publication.html">Publications</a>
-          <a class="button" href="#research">Research Areas</a>
-          <a class="button" href="index_vitae.html">Vitae</a>
-        </div>
-      </div>
-      <aside class="profile-panel" aria-label="Profile summary">
-        <a href="images/Cheng_He_Origin.jpg" aria-label="Open profile photo">
-          <img src="images/Cheng_He_Origin.jpg" alt="Portrait of Cheng He">
-        </a>
-        <div class="profile-links">
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="identity">
+        <h1 id="hero-title">Cheng He <span lang="zh">何成</span></h1>
+        <p class="role">Associate Professor · School of Electrical and Electronic Engineering<br>Huazhong University of Science and Technology</p>
+        <p class="lead">I develop evolutionary algorithms to estimate measurement errors in high-voltage instrument transformers while they remain in service. My research connects large-scale multiobjective optimization with electrical metrology.</p>
+        <div class="links">
+          <a href="index_publication.html">Publications</a>
           <a href="https://scholar.google.com/citations?user=I28xMFQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           <a href="https://github.com/ChengHust" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://orcid.org/0000-0003-4218-8454" target="_blank" rel="me noopener noreferrer">ORCID</a>
         </div>
-        <div class="profile-counts" aria-label="Publication counts">
-          <div><strong>63</strong><span>Journals</span></div>
-          <div><strong>32</strong><span>Conferences</span></div>
-          <div><strong>2</strong><span>Preprints</span></div>
-        </div>
-        <details class="profile-extra">
-          <summary>Academic service</summary>
-        <dl class="profile-facts">
-          <div>
-            <dt>Membership</dt>
-            <dd>IEEE Senior Member</dd>
-          </div>
-          <div>
-            <dt>Task Force</dt>
-            <dd><a href="https://www.chenghehust.com/SmartGrid.github.io/leadership.html" target="_blank" rel="noopener noreferrer">Chair, IEEE CIS Task Force on Smart Grid</a></dd>
-          </div>
-          <div>
-            <dt>Research record</dt>
-            <dd>Multiple ESI Highly Cited Papers</dd>
-          </div>
-        </dl>
-        </details>
-      </aside>
+      </div>
+      <a class="portrait" href="images/Cheng_He_Origin.jpg">
+        <img src="images/Cheng_He_Origin.jpg" alt="Portrait of Cheng He" width="196" height="245">
+      </a>
     </section>
 
-    <section id="research" class="content-section" aria-labelledby="research-title">
-      <div class="section-heading">
-        <p class="eyebrow">Research areas</p>
-        <h2 id="research-title">Research Areas</h2>
-      </div>
-      <div class="theme-grid">
-        <article class="theme-card">
-          <span class="theme-index">01</span>
-          <h3>Computational Intelligence and Evolutionary Optimization</h3>
-          <p>
-            Evolutionary multi-objective optimization, surrogate-assisted search, model-based optimization,
-            and large-scale optimization for high-dimensional engineering problems.
-          </p>
-        </article>
-        <article class="theme-card">
-          <span class="theme-index">02</span>
-          <h3>Smart Grid, Electrical Sensing, and Metrology</h3>
-          <p>
-            Intelligent power measurement, instrument transformer error evaluation, contactless current and
-            voltage sensing, and dependable metrology for modern power systems.
-          </p>
-        </article>
-        <article class="theme-card">
-          <span class="theme-index">03</span>
-          <h3>AI-driven Engineering Systems</h3>
-          <p>
-            Data-driven modeling, deep learning, large models, and optimization-guided design for complex
-            electrical, industrial, and interdisciplinary applications.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="selected-research" class="content-section" aria-labelledby="selected-research-title">
-      <div class="section-heading">
-        <p class="eyebrow">Selected work</p>
+    <section id="selected-research" aria-labelledby="selected-research-title">
+      <div class="heading">
         <h2 id="selected-research-title">Selected Research</h2>
+        <a href="index_publication.html">All publications</a>
       </div>
-      <div class="publication-list">
-        <article class="publication-card prototype-card website-preview-card">
+      <article class="paper">
+        <div>
+          <p class="byline">IEEE Transactions on Evolutionary Computation · 2020</p>
+          <h3><a href="research/tree.html">How can we estimate voltage transformer errors without interrupting service?</a></h3>
+          <p>The TREE benchmark uses electrical constraints to turn ratio error estimation into a large-scale multiobjective optimization problem.</p>
+          <div class="links">
+            <a href="research/tree.html">Overview</a>
+            <a href="https://ieeexplore.ieee.org/abstract/document/8962275/">Paper</a>
+            <a href="assets/code/TREE_m.zip">MATLAB code</a>
+          </div>
+        </div>
+        <a class="paper-art" href="research/tree.html" aria-label="Explore the TREE benchmark">
+          <span class="tree-panel"><img src="images/TREE.png" alt="Primary and secondary voltage traces from TREE5"></span>
+        </a>
+      </article>
+      <article class="paper">
+        <div>
+          <p class="byline">IEEE Transactions on Industrial Informatics · 2026</p>
+          <h3><a href="research/tii2026.html">How does measurement uncertainty propagate through a sensor network?</a></h3>
+          <p>We trace how uncertainty travels between voltage transformers and evaluate the method on the IEEE 30-node system and real power grid data.</p>
+          <div class="links">
+            <a href="research/tii2026.html">Overview</a>
+            <a href="https://ieeexplore.ieee.org/document/11436073">Paper</a>
+            <a href="assets/pdf/Sensor_Network_Measurement_Uncertainty_2026.pdf">PDF</a>
+          </div>
+        </div>
+        <a class="paper-art" href="research/tii2026.html"><img src="research/tii_fig1.png" alt="Voltage transformation and uncertainty in the measurement model" loading="lazy"></a>
+      </article>
+      <article class="paper">
+        <div>
+          <p class="byline">IEEE Transactions on Evolutionary Computation · 2019</p>
+          <h3><a href="research/lsmof.html">Can we search fewer dimensions to solve large-scale optimization problems?</a></h3>
+          <p>LSMOF groups decision variables and searches over a smaller set of weights to accelerate evolutionary optimization.</p>
+          <div class="links">
+            <a href="research/lsmof.html">Overview</a>
+            <a href="https://ieeexplore.ieee.org/abstract/document/8628263">Paper</a>
+            <a href="assets/code/LSMOF_m.zip">MATLAB code</a>
+            <a href="assets/code/LSMOF_py.zip">Python code</a>
+            <a href="assets/pdf/LSMOF_poster.pdf">Poster PDF</a>
+          </div>
+        </div>
+        <a class="paper-art" href="research/lsmof.html"><img src="images/LSMOF.png" alt="Bidirectional vector search and problem reformulation" loading="lazy"></a>
+      </article>
+      <div class="additional-work" id="more-research-title">
+        <div>
+          <a href="research/gmoea.html"><img src="images/GMOEA.png" alt="GMOEA generator and discriminator" loading="lazy"></a>
           <div>
-            <p class="work-type">Research prototype</p>
-            <h3>
-              <a href="projects/power-aiops-dashboard/">
-                Power Metering AI-Ops Dashboard for intelligent metrology operations
-              </a>
-            </h3>
-            <p class="venue">Public demo · synthetic and sanitized data</p>
-            <p>
-              An interactive research prototype for CVT, CT, and electricity meter error assessment,
-              paired uncertainty propagation, fault diagnosis, evidence retrieval, and metrology operations.
-            </p>
-            <div class="paper-links">
-              <a href="projects/power-aiops-dashboard/">Open Dashboard</a>
+            <h3><a href="research/gmoea.html">Learning to generate offspring with GANs</a></h3>
+            <p class="byline">IEEE TCYB · 2021</p>
+            <div class="links">
+              <a href="https://ieeexplore.ieee.org/abstract/document/9082904/">Paper</a>
+              <a href="assets/code/GMOEA_py.zip">Code</a>
+              <a href="assets/pdf/GMOEA_poster.pdf">Poster PDF</a>
             </div>
           </div>
-          <a class="research-preview" href="projects/power-aiops-dashboard/" aria-label="View the Power Metering AI-Ops Dashboard">
-            <img src="images/research-previews/power-aiops-dashboard.jpg" alt="Screenshot of the Power Metering AI-Ops Dashboard showing its metrology operations overview and device map" width="1440" height="900" loading="lazy" decoding="async">
-          </a>
-        </article>
-
-        <article class="publication-card prototype-card website-preview-card">
+        </div>
+        <div>
+          <a href="research/csea.html"><img src="images/CSEA_Diagram.jpg" alt="CSEA classification framework" loading="lazy"></a>
           <div>
-            <p class="work-type">Research prototype</p>
-            <h3>
-              <a href="projects/power-agent-demo/">
-                MeterMind Power Agent Demo for metering operations
-              </a>
-            </h3>
-            <p class="venue">Public demo · demonstration data</p>
-            <p>
-              Agent-assisted metering workflows covering ratio error, phase error, paired uncertainty,
-              equipment status, anomaly alerts, work orders, regional analysis, and knowledge retrieval.
-            </p>
-            <div class="paper-links">
-              <a href="projects/power-agent-demo/">Open Agent Demo</a>
+            <h3><a href="research/csea.html">Predicting promising solutions with classification</a></h3>
+            <p class="byline">IEEE TEVC · 2019 · Online in 2018</p>
+            <div class="links">
+              <a href="https://ieeexplore.ieee.org/abstract/document/8281523">Paper</a>
+              <a href="https://github.com/BIMK/PlatEMO/tree/master/PlatEMO/Algorithms/Multi-objective%20optimization/CSEA">Code</a>
             </div>
           </div>
-          <a class="research-preview" href="projects/power-agent-demo/" aria-label="View the MeterMind Power Agent Demo">
-            <img src="images/research-previews/power-agent-demo.jpg" alt="Screenshot of the MeterMind Power Agent Demo showing the operations cockpit, agent panel, and regional map" width="1440" height="900" loading="lazy" decoding="async">
-          </a>
-        </article>
-
-        <article class="publication-card website-preview-card">
-          <div>
-            <p class="work-type">Journal paper</p>
-            <h3>
-              <a href="research/tii2026.html">
-                Online Evaluation of Measurement Uncertainty in Sensor Networks: A Case Study on Voltage Transformers
-              </a>
-            </h3>
-            <p class="venue">IEEE Transactions on Industrial Informatics, 2026</p>
-            <p>
-              A recursive workflow combines measurement models capturing interdevice dependencies,
-              Monte Carlo propagation, and Bayesian fusion to evaluate network-level uncertainty,
-              validated on the IEEE 30-node system and real-world grid data.
-            </p>
-            <div class="paper-links">
-              <a href="assets/pdf/Sensor_Network_Measurement_Uncertainty_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
-              <a href="https://ieeexplore.ieee.org/document/11436073" target="_blank" rel="noopener noreferrer">Paper</a>
-              <a href="research/tii2026.html">📋 Poster</a>
-            </div>
-          </div>
-          <a class="research-preview" href="research/tii2026.html" aria-label="View the sensor network measurement uncertainty research page">
-            <img src="images/research-previews/sensor-network-uncertainty.jpg" alt="Screenshot of the sensor network measurement uncertainty research page showing the voltage transformer model and research diagrams" width="1440" height="900" loading="lazy" decoding="async">
-          </a>
-        </article>
-
-        <article class="publication-card website-preview-card">
-          <div>
-            <p class="work-type">Journal paper</p>
-            <h3>
-              <a href="research/lsmof.html">
-                Accelerating Large-scale Multiobjective Optimization via Problem Reformulation
-              </a>
-            </h3>
-            <p class="venue">IEEE Transactions on Evolutionary Computation, 2019</p>
-            <p>
-              A representative reformulation-based framework for large-scale multi-objective optimization,
-              connecting decision-variable analysis with efficient evolutionary search.
-            </p>
-            <div class="paper-links">
-              <a href="https://ieeexplore.ieee.org/abstract/document/8628263" target="_blank" rel="noopener noreferrer">Paper</a>
-              <a href="research/lsmof.html">📋 Poster</a>
-              <a href="assets/code/LSMOF_m.zip" target="_blank" rel="noopener noreferrer">MATLAB Code</a>
-              <a href="assets/code/LSMOF_py.zip" target="_blank" rel="noopener noreferrer">Python Code</a>
-              <a href="assets/pdf/LSMOF_poster.pdf" target="_blank" rel="noopener noreferrer">Poster</a>
-            </div>
-          </div>
-          <a class="research-preview diagram-preview" href="research/lsmof.html" aria-label="View the problem reformulation research page">
-            <img src="images/LSMOF.png" alt="Large-scale multiobjective optimization visualization" loading="lazy" decoding="async">
-          </a>
-        </article>
-
-        <article class="publication-card website-preview-card">
-          <div>
-            <p class="work-type">Journal paper</p>
-            <h3>
-              <a href="research/gmoea.html">
-                Evolutionary Multiobjective Optimization Driven by Generative Adversarial Networks
-              </a>
-            </h3>
-            <p class="venue">IEEE Transactions on Cybernetics, 2021</p>
-            <p>
-              This work introduced distribution-learning offspring generation with GANs, advancing
-              model-based evolutionary computation for complex multi-objective search.
-            </p>
-            <div class="paper-links">
-              <a href="https://ieeexplore.ieee.org/abstract/document/9082904/" target="_blank" rel="noopener noreferrer">Paper</a>
-              <a href="assets/code/GMOEA_py.zip" target="_blank" rel="noopener noreferrer">Code</a>
-              <a href="assets/pdf/GMOEA_poster.pdf" target="_blank" rel="noopener noreferrer">Poster</a>
-            </div>
-          </div>
-          <a class="research-preview diagram-preview" href="research/gmoea.html" aria-label="View the generative adversarial optimization research page">
-            <img src="images/GMOEA.png" alt="Generative adversarial optimization visualization" loading="lazy" decoding="async">
-          </a>
-        </article>
+        </div>
       </div>
-      <div class="more-research" aria-labelledby="more-research-title">
-        <h3 id="more-research-title">More research</h3>
-        <ul class="pub-list more-research-list">
-          <li>
-            <h4 class="pub-title">
-              <a href="research/tree.html">
-                Evolutionary Large-Scale Multiobjective Optimization for Ratio Error Estimation of Voltage Transformers
-              </a>
-            </h4>
-            <p class="pub-venue">IEEE Transactions on Evolutionary Computation, 2020</p>
-            <p class="pub-note">
-              The TREE benchmark translates practical voltage transformer ratio error estimation into a
-              large-scale constrained optimization setting for smart grid measurement.
-            </p>
-            <div class="pub-links">
-              <a href="https://ieeexplore.ieee.org/abstract/document/8962275/" target="_blank" rel="noopener noreferrer">Paper</a>
-              <a href="assets/code/TREE_m.zip" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </li>
-          <li>
-            <h4 class="pub-title">
-              <a href="research/csea.html">
-                A Classification-Based Surrogate-Assisted Evolutionary Algorithm for Expensive Many-Objective Optimization
-              </a>
-            </h4>
-            <p class="pub-venue">IEEE Transactions on Evolutionary Computation, 2018</p>
-            <p class="pub-note">
-              CSEA uses classification to approximate dominance relationships, providing an early foundation
-              for expensive high-dimensional evolutionary optimization.
-            </p>
-            <div class="pub-links">
-              <a href="https://ieeexplore.ieee.org/abstract/document/8281523" target="_blank" rel="noopener noreferrer">Paper</a>
-              <a href="https://github.com/BIMK/PlatEMO/tree/master/PlatEMO/Algorithms/Multi-objective%20optimization/CSEA" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <p class="section-link">
-        See the full publication list and BibTeX file on the
-        <a href="index_publication.html">Publications page</a>.
-      </p>
     </section>
 
-    <section id="news" class="content-section" aria-labelledby="news-title">
-      <div class="section-heading">
-        <p class="eyebrow">Recent news</p>
-        <h2 id="news-title">Recent News</h2>
-      </div>
+    <section id="news" class="block" aria-labelledby="news-title">
+      <div class="heading"><h2 id="news-title">Recent News</h2></div>
       <ol class="timeline">
         <li>
-          <time datetime="2026-12">12/2026</time>
-          <div>
-            <h3>IEEE Transactions on Evolutionary Computation paper accepted</h3>
-            <p>
-              The paper "<a href="index_publication.html#embodied-robot-design-llm">Embodied Robot Design via Large Language Model-Assisted Task Generation and Knowledge Transfer</a>"
-              by Shulei Liu, Cheng He, Sanaz Mostaghim, and Handing Wang has been accepted for publication in
-              <em>IEEE Transactions on Evolutionary Computation</em>.
-            </p>
-          </div>
+          <time datetime="2026-12">Dec 2026</time>
+          <p>Our paper on <a href="index_publication.html#embodied-robot-design-llm">LLM-assisted task generation for embodied robot design</a> is available in <em>IEEE Transactions on Evolutionary Computation</em> through Early Access.</p>
         </li>
         <li>
-          <time datetime="2026-11">11/2026</time>
-          <div>
-            <h3>IEEE Transactions on Instrumentation and Measurement paper available in Early Access</h3>
-            <p>
-              The paper "<a href="index_publication.html#topology-independent-capacitor-state">Topology-Independent Indirect Measurement of Breakdown Capacitor State in Capacitor Voltage Transformers Without PMUs</a>"
-              by Panpan Guo et al. is now available in Early Access in
-              <em>IEEE Transactions on Instrumentation and Measurement</em>.
-              <a href="https://ieeexplore.ieee.org/document/11797669" target="_blank" rel="noopener noreferrer">IEEE Xplore</a> &middot;
-              <a href="https://doi.org/10.1109/TIM.2026.3754109" target="_blank" rel="noopener noreferrer">DOI</a>.
-            </p>
-          </div>
+          <time datetime="2026-11">Nov 2026</time>
+          <p>Our study of <a href="index_publication.html#topology-independent-capacitor-state">capacitor breakdown in voltage transformers</a> appeared in <em>IEEE Transactions on Instrumentation and Measurement</em> through <a href="https://ieeexplore.ieee.org/document/11797669">Early Access</a>. <a href="https://doi.org/10.1109/TIM.2026.3754109">DOI</a></p>
         </li>
         <li>
-          <time datetime="2026-10">10/2026</time>
-          <div>
-            <h3>IEEE Transactions on Smart Grid paper accepted</h3>
-            <p>
-              The paper "<a href="index_publication.html#smart-meter-failure-rate">Interpretable Failure Rate Prediction for Grouped Smart Meters using Bayesian Network–enhanced Survival Modeling</a>"
-              has been accepted for publication in <em>IEEE Transactions on Smart Grid</em>.
-              <a href="assets/pdf/Smart_Meter_Failure_Rate_Prediction_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a> &middot;
-              <a href="https://doi.org/10.1109/TSG.2026.3745893" target="_blank" rel="noopener noreferrer">DOI</a>.
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-06">06/2026</time>
-          <div>
-            <h3>Invited talk at the 2nd Academic Annual Conference of CES Electromagnetic Testing Committee</h3>
-            <p>
-              Dr. Cheng He gave an invited talk titled "Computational Intelligence-driven Contactless Measurement of
-              Array-type Three-phase Electrical Parameters"
-              (<a href="http://ces.org.cn/html/report/26061074-1.htm" target="_blank" rel="noopener noreferrer">计算智能驱动的阵列式三相电参量非接触测量</a>)
-              at the 2026 Annual Working Meeting and 2nd Academic Annual Conference of the
-              Electromagnetic Testing Technology and Equipment Committee, China Electrotechnical Society,
-              held in Wuhan, Hubei, on June 6, 2026.
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-05">05/2026</time>
-          <div>
-            <h3>Expert talk at the 2026 World Metrology Day Theme Event</h3>
-            <p>
-              Dr. Cheng He was invited as an expert speaker at the
-              <a href="http://hb.news.cn/20260520/3bdd0ff8a0314621b2d72cf4226b5c71/c.html" target="_blank" rel="noopener noreferrer">
-                "Accurate Metrology, Smart Future" 2026 World Metrology Day Theme Event</a>
-              in Wuhan, China, discussing intelligent large models for power measurement equipment.
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-02">02/2026</time>
-          <div>
-            <h3>IEEE Transactions on Industrial Informatics paper accepted</h3>
-            <p>
-              The paper "Online Evaluation of Measurement Uncertainty in Sensor Networks: A Case Study on
-              Voltage Transformers" was accepted to
-              <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4235" target="_blank" rel="noopener noreferrer">
-                IEEE Transactions on Industrial Informatics</a>.
-              <a href="assets/pdf/Sensor_Network_Measurement_Uncertainty_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a> &middot;
-              <a href="https://doi.org/10.1109/TII.2026.3665190" target="_blank" rel="noopener noreferrer">DOI</a>.
-            </p>
-          </div>
+          <time datetime="2026-10">Oct 2026</time>
+          <p><em>IEEE Transactions on Smart Grid</em> accepted our paper on <a href="index_publication.html#smart-meter-failure-rate">failure rate prediction for smart meters</a>. <a href="assets/pdf/Smart_Meter_Failure_Rate_Prediction_2026.pdf">PDF</a> · <a href="https://doi.org/10.1109/TSG.2026.3745893">DOI</a></p>
         </li>
       </ol>
       <details class="news-archive">
         <summary>Earlier news</summary>
         <ol class="timeline">
-        <li>
-          <time datetime="2025-11">11/2025</time>
-          <div>
-            <h3>Co-editor of BIC-TA 2025 Conference Proceedings</h3>
-            <p>
-              Dr. Cheng He served as co-editor of the proceedings for the
-              <a href="https://link.springer.com/book/9789819231621#affiliations" target="_blank" rel="noopener noreferrer">
-                20th International Conference on Bio-Inspired Computing: Theories and Applications (BIC-TA 2025)</a>,
-              held in Wuhan, China, November 7&ndash;9, 2025. Published in
-              Communications in Computer and Information Science (CCIS, volume 3022), Springer.
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2025-01">01/2025</time>
-          <div>
-            <h3>Two journal papers accepted in computational intelligence and electrical measurement</h3>
-            <p>
-              Recent work covers surrogate-assisted gene selection for large-scale single-cell data and
-              knowledge-assisted contactless current measurement for multiconductor systems.
-            </p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2024-08">08/2024</time>
-          <div>
-            <h3>Interview on large-scale multi-objective optimization</h3>
-            <p>
-              Dr. Cheng He discussed challenges and opportunities in large-scale multi-objective optimization
-              during DOCS 2024. The
-              <a href="https://btw.media/tw-video/interview-with-cheng-he-professor-of-computational-intelligence-the-billions-problem/" target="_blank" rel="noopener noreferrer">
-                interview</a>
-              is available online.
-            </p>
-          </div>
-        </li>
-      </ol>
+          <li>
+            <time datetime="2026-06">Jun 2026</time>
+            <div>
+              <h3>Invited talk at the 2nd Academic Annual Conference of CES Electromagnetic Testing Committee</h3>
+              <p>
+                I gave an invited talk titled "Computational Intelligence-driven Contactless Measurement of
+                Array-type Three-phase Electrical Parameters"
+                (<a href="http://ces.org.cn/html/report/26061074-1.htm" target="_blank" rel="noopener noreferrer">计算智能驱动的阵列式三相电参量非接触测量</a>)
+                at the 2026 Annual Working Meeting and 2nd Academic Annual Conference of the
+                Electromagnetic Testing Technology and Equipment Committee, China Electrotechnical Society,
+                held in Wuhan, Hubei, on June 6, 2026.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-05">May 2026</time>
+            <div>
+              <h3>Expert talk at the 2026 World Metrology Day Theme Event</h3>
+              <p>
+                I was invited as an expert speaker at the
+                <a href="http://hb.news.cn/20260520/3bdd0ff8a0314621b2d72cf4226b5c71/c.html" target="_blank" rel="noopener noreferrer">
+                  "Accurate Metrology, Smart Future" 2026 World Metrology Day Theme Event</a>
+                in Wuhan, China, discussing intelligent large models for power measurement equipment.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-02">Feb 2026</time>
+            <div>
+              <h3>IEEE Transactions on Industrial Informatics paper accepted</h3>
+              <p>
+                The paper "Online Evaluation of Measurement Uncertainty in Sensor Networks: A Case Study on
+                Voltage Transformers" was accepted to
+                <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4235" target="_blank" rel="noopener noreferrer">
+                  IEEE Transactions on Industrial Informatics</a>.
+                <a href="assets/pdf/Sensor_Network_Measurement_Uncertainty_2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a> &middot;
+                <a href="https://doi.org/10.1109/TII.2026.3665190" target="_blank" rel="noopener noreferrer">DOI</a>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2025-11">Nov 2025</time>
+            <div>
+              <h3>Co-editor of BIC-TA 2025 Conference Proceedings</h3>
+              <p>
+                I served as co-editor of the proceedings for the
+                <a href="https://link.springer.com/book/9789819231621#affiliations" target="_blank" rel="noopener noreferrer">
+                  20th International Conference on Bio-Inspired Computing: Theories and Applications (BIC-TA 2025)</a>,
+                held in Wuhan, China, November 7&ndash;9, 2025. Published in
+                Communications in Computer and Information Science (CCIS, volume 3022), Springer.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2025-01">Jan 2025</time>
+            <div>
+              <h3>Two journal papers accepted in computational intelligence and electrical measurement</h3>
+              <p>
+                Recent work covers surrogate-assisted gene selection for large-scale single-cell data and
+                knowledge-assisted contactless current measurement for multiconductor systems.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2024-08">Aug 2024</time>
+            <div>
+              <h3>Interview on large-scale multi-objective optimization</h3>
+              <p>
+                I discussed challenges and opportunities in large-scale multi-objective optimization
+                during DOCS 2024. The
+                <a href="https://btw.media/tw-video/interview-with-cheng-he-professor-of-computational-intelligence-the-billions-problem/" target="_blank" rel="noopener noreferrer">
+                  interview</a>
+                is available online.
+              </p>
+            </div>
+          </li>
+        </ol>
       </details>
     </section>
 
-    <section id="collaboration" class="collaboration-section" aria-labelledby="collaboration-title">
-      <div>
-        <p class="eyebrow">Open to collaboration</p>
-        <h2 id="collaboration-title">Collaboration</h2>
-        <p>
-          Research interests include intelligent electrical sensing, trustworthy metrology, and computational
-          intelligence. Publications and public research profiles provide further details on ongoing work.
-        </p>
+    <section id="research" class="block" aria-labelledby="research-title">
+      <div class="heading"><h2 id="research-title">Research Areas</h2></div>
+      <div class="areas">
+        <article>
+          <h3>Evolutionary optimization</h3>
+          <p>I study how variable grouping, surrogate models and generative learning can reduce the cost of searching large decision spaces.</p>
+        </article>
+        <article>
+          <h3>Electrical sensing and metrology</h3>
+          <p>I use measurements from interconnected devices to estimate errors, quantify uncertainty and diagnose faults in power grids.</p>
+        </article>
+        <article>
+          <h3>AI for engineering systems</h3>
+          <p>I explore how <a href="index_publication.html#embodied-robot-design-llm">large language models</a> can guide engineering design and how optimization can adapt models to new tasks.</p>
+        </article>
       </div>
-      <a class="button" href="https://scholar.google.com/citations?user=I28xMFQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <div class="demos">
+        <article>
+          <a href="projects/power-aiops-dashboard/">
+            <img src="images/research-previews/power-aiops-dashboard.jpg" alt="Device map and metering overview" width="1440" height="900" loading="lazy">
+            <h3>Power Metering AI-Ops Dashboard</h3>
+          </a>
+          <p>Inspect transformer errors, uncertainty and fault alerts using synthetic and sanitized data.</p>
+        </article>
+        <article>
+          <a href="projects/power-agent-demo/">
+            <img src="images/research-previews/power-agent-demo.jpg" alt="MeterMind agent and regional overview" width="1440" height="900" loading="lazy">
+            <h3>MeterMind Power Agent Demo</h3>
+          </a>
+          <p>Explore how an agent connects metering anomalies to evidence and work orders using demonstration data.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="collaboration" aria-labelledby="collaboration-title">
+      <div class="heading"><h2 id="collaboration-title">Collaboration</h2></div>
+      <p>I welcome collaborations on online calibration, uncertainty estimation and evolutionary optimization for power systems. The <a href="https://www.chenghehust.com/SmartGrid.github.io/events.html">IEEE CIS Smart Grid Task Force events</a> bring researchers together through competitions and special sessions.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Cheng He, Huazhong University of Science and Technology.</p>
+    <span>&copy; 2026 Cheng He · Huazhong University of Science and Technology</span>
+    <a href="#main">Back to top</a>
   </footer>
-
-  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-    crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-    crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-    crossorigin="anonymous"></script>
 </body>
-
 </html>
