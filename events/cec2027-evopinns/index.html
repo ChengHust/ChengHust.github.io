@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvoPINNs | Proposed IEEE CEC 2027 Competition on PINN Training</title>
+  <meta name="description" content="Explore the proposed EvoPINNs competition for IEEE CEC 2027. Compare 12 black-box PINN training tasks, preview the scoring protocol and see the provisional schedule.">
+  <link rel="canonical" href="https://www.chenghehust.com/events/cec2027-evopinns/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EvoPINNs | Proposed IEEE CEC 2027 Competition">
+  <meta property="og:description" content="Can you train a physics-informed neural network using only loss values? Preview 12 tasks with up to 45,901 parameters. Entries are not yet open.">
+  <meta property="og:url" content="https://www.chenghehust.com/events/cec2027-evopinns/">
+  <meta property="og:image" content="https://www.chenghehust.com/events/cec2027-evopinns/assets/evopinns-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EvoPINNs competition proposal and an illustrative Helmholtz field.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../icons/id_clipart.png" type="image/png">
+  <link rel="stylesheet" href="../cec2027-lsmop/style.css">
+  <link rel="stylesheet" href="competition.css">
+  <script src="competition.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to the competition preview</a>
+  <header class="masthead">
+    <div class="wrap header-row">
+      <a class="brand" href="../../index.html" aria-label="Cheng He’s homepage">Cheng He <span lang="zh">何成</span></a>
+      <button class="menu" type="button" aria-controls="sections" aria-expanded="false" hidden>Menu</button>
+      <nav id="sections" aria-label="Competition navigation">
+        <a href="#challenge">Challenge</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#rules">Rules</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#organizers">Organizers</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <a class="conference external" href="https://ieeecec.org/2027/">IEEE CEC 2027</a>
+    </div>
+  </header>
+  <main>
+    <article class="wrap">
+      <header class="hero" id="overview">
+        <div class="intro">
+          <p class="eyebrow">IEEE CEC 2027 <span>Proposed competition</span></p>
+          <h1><span>EvoPINNs<span class="sr-only">:</span></span> Evolutionary Large-Scale Multi-Objective Optimization for PINN Training</h1>
+          <p class="place">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2m3 0h2"/></svg>
+              <time datetime="2027-07-25">25–28 July 2027</time>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+              Edinburgh, Scotland, UK
+            </span>
+          </p>
+          <p class="question">Can you train a physics-informed neural network from loss values alone?</p>
+          <div class="actions">
+            <a class="primary" href="#tasks">Explore 12 tasks <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#rules">How scoring works <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="status">Dates are provisional. Entries are not yet open.</p>
+        </div>
+        <figure>
+          <div class="plot">
+            <img id="field" width="1472" height="1120" fetchpriority="high" src="assets/surface.webp" alt="Surface of an analytic Helmholtz field with three peaks and three troughs above its contour map.">
+          </div>
+          <figcaption>
+            <div class="switch" id="views" role="group" aria-label="Field view" hidden>
+              <button type="button" aria-pressed="true" data-view="surface">Surface</button>
+              <button type="button" aria-pressed="false" data-view="contours">Contours</button>
+            </div>
+            <span>Helmholtz example · <i>u</i> = sin(2π<i>x</i>) sin(3π<i>y</i>)</span>
+          </figcaption>
+        </figure>
+      </header>
+
+      <dl class="dates" aria-label="Proposed benchmark summary">
+        <div><dt>Benchmark tasks</dt><dd>12</dd></div>
+        <div><dt>Decision variables</dt><dd>901–45,901</dd></div>
+        <div><dt>Objectives per task</dt><dd>2 or 3</dd></div>
+        <div><dt>Ranking indicator</dt><dd>Hypervolume</dd></div>
+      </dl>
+
+      <section class="section split" id="challenge">
+        <div>
+          <p class="label">The challenge</p>
+          <h2>One network, competing losses</h2>
+        </div>
+        <div class="prose">
+          <p>A network can fit the boundary of a physical system and still violate the equation in its interior. How should an optimizer balance these errors?</p>
+          <p>Consider the two-dimensional Helmholtz problem in Task 7. Each candidate specifies all 45,901 weights and biases of a fixed network. The evaluator returns two losses, one for the partial differential equation (PDE) and one for the boundary conditions. The field above illustrates an analytical solution of Δ<i>u</i> + 13π²<i>u</i> = 0 on the unit square. No training results are shown.</p>
+          <p>Instead of assigning the losses fixed weights, search for a set of solutions that captures their trade-offs. The proposed challenge is to do this across all 12 tasks under a common budget, without access to gradients.</p>
+        </div>
+      </section>
+
+      <section class="section" id="tasks">
+        <p class="label">Proposed benchmark</p>
+        <div class="table-title">
+          <h2>Benchmark tasks</h2>
+          <div class="switch" id="filters" role="group" aria-label="Filter by number of objectives" hidden>
+            <button type="button" aria-pressed="true" data-count="all">All tasks</button>
+            <button type="button" aria-pressed="false" data-count="2">2 objectives</button>
+            <button type="button" aria-pressed="false" data-count="3">3 objectives</button>
+          </div>
+        </div>
+        <p class="hint"><span id="count" role="status">12 of 12 tasks</span> · Bars show the number of network parameters on a linear scale.</p>
+        <table>
+          <caption class="sr-only">Proposed EvoPINNs tasks, problem dimensions and separate loss components to minimize</caption>
+          <thead><tr>
+            <th scope="col">Task</th>
+            <th scope="col">Problem</th>
+            <th scope="col" id="order" aria-sort="none"><span id="plain">Variables</span><button id="sort" type="button" hidden>Variables <span aria-hidden="true">↕</span></button></th>
+            <th scope="col">Objectives</th>
+            <th scope="col">Loss components</th>
+          </tr></thead>
+          <tbody>
+            <tr data-variables="5251" data-objectives="2">
+              <td class="num">01</td>
+              <th scope="row">Poisson equation, 1D</th>
+              <td class="variables"><span>5,251</span><i style="--amount: 11.440%" aria-hidden="true"></i></td>
+              <td class="objectives">2<span> objectives</span></td>
+              <td class="loss">PDE residual, boundary</td>
+            </tr>
+            <tr data-variables="20901" data-objectives="2">
+              <td class="num">02</td>
+              <th scope="row">Multiscale Poisson equation, 1D</th>
+              <td class="variables"><span>20,901</span><i style="--amount: 45.535%" aria-hidden="true"></i></td>
+              <td class="objectives">2<span> objectives</span></td>
+              <td class="loss">PDE residual, boundary</td>
+            </tr>
+            <tr data-variables="921" data-objectives="3">
+              <td class="num">03</td>
+              <th scope="row">Heat equation, 1D</th>
+              <td class="variables"><span>921</span><i style="--amount: 2.006%" aria-hidden="true"></i></td>
+              <td class="objectives">3<span> objectives</span></td>
+              <td class="loss">PDE residual, boundary, initial</td>
+            </tr>
+            <tr data-variables="921" data-objectives="3">
+              <td class="num">04</td>
+              <th scope="row">Burgers equation, 1D</th>
+              <td class="variables"><span>921</span><i style="--amount: 2.006%" aria-hidden="true"></i></td>
+              <td class="objectives">3<span> objectives</span></td>
+              <td class="loss">PDE residual, boundary, initial</td>
+            </tr>
+            <tr data-variables="921" data-objectives="3">
+              <td class="num">05</td>
+              <th scope="row">Allen–Cahn equation, 1D</th>
+              <td class="variables"><span>921</span><i style="--amount: 2.006%" aria-hidden="true"></i></td>
+              <td class="objectives">3<span> objectives</span></td>
+              <td class="loss">PDE residual, boundary, initial</td>
+            </tr>
+            <tr data-variables="21201" data-objectives="3">
+              <td class="num">06</td>
+              <th scope="row">Wave equation, 1D</th>
+              <td class="variables"><span>21,201</span><i style="--amount: 46.189%" aria-hidden="true"></i></td>
+              <td class="objectives">3<span> objectives</span></td>
+              <td class="loss">PDE residual, boundary, initial</td>
+            </tr>
+            <tr data-variables="45901" data-objectives="2">
+              <td class="num">07</td>
+              <th scope="row">Helmholtz equation, 2D</th>
+              <td class="variables"><span>45,901</span><i style="--amount: 100.000%" aria-hidden="true"></i></td>
+              <td class="objectives">2<span> objectives</span></td>
+              <td class="loss">PDE residual, boundary</td>
+            </tr>
+            <tr data-variables="30802" data-objectives="3">
+              <td class="num">08</td>
+              <th scope="row">Nonlinear Schrödinger equation, 1D</th>
+              <td class="variables"><span>30,802</span><i style="--amount: 67.105%" aria-hidden="true"></i></td>
+              <td class="objectives">3<span> objectives</span></td>
+              <td class="loss">Initial, periodic boundary, PDE residual</td>
+            </tr>
+            <tr data-variables="10300" data-objectives="2">
+              <td class="num">09</td>
+              <th scope="row">Discrete-time KdV equation, 1D</th>
+              <td class="variables"><span>10,300</span><i style="--amount: 22.440%" aria-hidden="true"></i></td>
+              <td class="objectives">2<span> objectives</span></td>
+              <td class="loss">Data fits at two time levels</td>
+            </tr>
+            <tr data-variables="7953" data-objectives="3">
+              <td class="num">10</td>
+              <th scope="row">Kovasznay flow, 2D</th>
+              <td class="variables"><span>7,953</span><i style="--amount: 17.326%" aria-hidden="true"></i></td>
+              <td class="objectives">3<span> objectives</span></td>
+              <td class="loss">Momentum, continuity, boundary data</td>
+            </tr>
+            <tr data-variables="901" data-objectives="3">
+              <td class="num">11</td>
+              <th scope="row">Euler–Bernoulli beam, 1D</th>
+              <td class="variables"><span>901</span><i style="--amount: 1.963%" aria-hidden="true"></i></td>
+              <td class="objectives">3<span> objectives</span></td>
+              <td class="loss">PDE residual, clamped and free boundaries</td>
+            </tr>
+            <tr data-variables="5245" data-objectives="2">
+              <td class="num">12</td>
+              <th scope="row">Linear elasticity, 2D</th>
+              <td class="variables"><span>5,245</span><i style="--amount: 11.427%" aria-hidden="true"></i></td>
+              <td class="objectives">2<span> objectives</span></td>
+              <td class="loss">Equilibrium and constitutive residuals</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section split" id="rules">
+        <div>
+          <p class="label">Proposed protocol</p>
+          <h2>Rules and scoring</h2>
+        </div>
+        <div class="prose">
+          <h3>What can the optimizer use?</h3>
+          <p>Treat the PlatEMO evaluator as a black box. The optimizer may query it only for objective values. Keep the network architecture and evaluator unchanged. Neither analytical gradients nor automatic differentiation may be used by the optimizer.</p>
+          <h3>What would a team submit?</h3>
+          <p>Run your method on all 12 tasks. For each run, return the candidate parameter vectors and their objective values so the organizers can independently verify the nondominated set.</p>
+          <h3>How is a run scored?</h3>
+          <p>Higher hypervolume (HV) means the verified set covers more of the objective space toward a fixed reference point. Each task uses its own affine scaling and reference point, derived from baseline runs and held fixed across teams and official seeds. Only finite, nondominated vectors that dominate the reference point contribute. Empty or invalid runs score zero.</p>
+          <p class="note">The final rules will specify the budget, seeds, score aggregation and submission format. The 2026 release below is for practice only.</p>
+        </div>
+      </section>
+
+      <section class="section split" id="schedule">
+        <div>
+          <p class="label">Provisional dates</p>
+          <h2>Proposed schedule</h2>
+          <p class="intro-note">Subject to acceptance by IEEE CEC 2027. Entries are not yet open.</p>
+        </div>
+        <ol class="timeline">
+          <li><time datetime="2027-01">January 2027</time><div><h3>Competition launch</h3><p>Release the final rules, evaluator, baselines and scoring script.</p></div></li>
+          <li><time datetime="2027-02">February–May 2027</time><div><h3>Practice period</h3><p>Publish answers to participant questions and check practice submissions.</p></div></li>
+          <li><time datetime="2027-07-20">20 July 2027</time><div><h3>Proposed entry deadline</h3><p>Close submissions and freeze code and configurations.</p></div></li>
+          <li><time datetime="2027-07-21">21–24 July 2027</time><div><h3>Verification</h3><p>Check compliance, reproduce finalist scores and resolve scoring queries.</p></div></li>
+          <li><time datetime="2027-07-25">25–28 July 2027</time><div><h3>IEEE CEC 2027 · Edinburgh</h3><p>Present results and discuss the methods used by participating teams.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="section" id="organizers">
+        <h2>Organizers</h2>
+        <ul class="people">
+          <li>
+            <h3><a class="external" href="../../index.html">Cheng He</a></h3>
+            <p>Huazhong University of Science and Technology, China</p>
+            <p>Large-scale optimization and electrical metrology</p>
+          </li>
+          <li>
+            <h3><a class="external" href="https://www.csauthors.net/ye-tian-009/">Ye Tian</a></h3>
+            <p>Anhui University, China</p>
+            <p>Multi-objective optimization and PlatEMO</p>
+          </li>
+          <li>
+            <h3><a class="external" href="https://faculty.hust.edu.cn/zhangchuanji/en/index.htm">Chuanji Zhang</a></h3>
+            <p>Huazhong University of Science and Technology, China</p>
+            <p>Electrical measurement and intelligent sensing</p>
+          </li>
+          <li>
+            <h3>Bolun Du</h3>
+            <p>China Electric Power Research Institute, China</p>
+            <p>Data-driven monitoring of power equipment</p>
+          </li>
+          <li>
+            <h3><a class="external" href="https://www.cs.cityu.edu.hk/~zhichalu/">Zhichao Lu</a></h3>
+            <p>City University of Hong Kong, Hong Kong SAR, China</p>
+            <p>Evolutionary computation and automated machine learning</p>
+          </li>
+        </ul>
+        <p class="contact">For questions about the competition, contact <strong>Cheng He</strong> at <a href="mailto:chenghe_seee@hust.edu.cn">chenghe_seee@hust.edu.cn</a>.</p>
+      </section>
+
+      <section class="section split" id="resources">
+        <div>
+          <h2>Practice resources</h2>
+          <p class="intro-note">The 2027 evaluator and submission instructions have yet to be released.</p>
+        </div>
+        <ul class="reading">
+          <li><a class="external" href="https://github.com/ChengHust/IEEE-CEC-Large-scale-Competition">EvoPINN 2026 benchmark on GitHub</a>
+            <span>Practice with the previous release of the 12 tasks and its PlatEMO package.</span></li>
+          <li><a class="external" href="https://www.docs2026.com/EvoPINNCompetition.html">DOCS 2026 EvoPINN Competition</a>
+            <span>Announcement for the previous edition.</span></li>
+          <li><a class="external" href="https://github.com/BIMK/PlatEMO">PlatEMO</a>
+            <span>Open-source MATLAB platform for evolutionary multi-objective optimization.</span></li>
+          <li><a class="external" href="../cec2027-lsmop/">IEEE CEC 2027 special session</a>
+            <span>Separate call for papers on evolutionary large-scale multi-objective optimization.</span></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">
+    <div>
+      <a href="../../index.html">Cheng He’s homepage</a>
+      <a class="external" href="https://ieeecec.org/2027/">IEEE CEC 2027</a>
+      <a href="#overview">Back to top ↑</a>
+    </div>
+    <small>Competition proposal · The final rules and entry instructions will be posted here if the proposal is accepted.</small>
+  </footer>
+</body>
+</html>
