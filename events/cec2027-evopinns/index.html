@@ -57,19 +57,20 @@
           <div class="actions">
             <a class="primary" href="#tasks">Explore 12 tasks <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#rules">How scoring works <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/ChengHust/EvoPINNs-CEC2027">Code preview <span aria-hidden="true">↗</span></a>
           </div>
           <p class="status">Dates are provisional. Entries are not yet open.</p>
         </div>
         <figure>
           <div class="plot">
-            <img id="field" width="1472" height="1120" fetchpriority="high" src="assets/surface.webp" alt="Surface of an analytic Helmholtz field with three peaks and three troughs above its contour map.">
+            <img id="field" width="1472" height="1120" fetchpriority="high" src="assets/surface.webp" alt="Surface of an analytic Helmholtz field with eight peaks and eight troughs above its contour map.">
           </div>
           <figcaption>
             <div class="switch" id="views" role="group" aria-label="Field view" hidden>
               <button type="button" aria-pressed="true" data-view="surface">Surface</button>
               <button type="button" aria-pressed="false" data-view="contours">Contours</button>
             </div>
-            <span>Helmholtz example · <i>u</i> = sin(2π<i>x</i>) sin(3π<i>y</i>)</span>
+            <span>Helmholtz example · <i>u</i> = sin(4π<i>x</i>) sin(4π<i>y</i>)</span>
           </figcaption>
         </figure>
       </header>
@@ -88,7 +89,7 @@
         </div>
         <div class="prose">
           <p>A network can fit the boundary of a physical system and still violate the equation in its interior. How should an optimizer balance these errors?</p>
-          <p>Consider the two-dimensional Helmholtz problem in Task 7. Each candidate specifies all 45,901 weights and biases of a fixed network. The evaluator returns two losses, one for the partial differential equation (PDE) and one for the boundary conditions. The field above illustrates an analytical solution of Δ<i>u</i> + 13π²<i>u</i> = 0 on the unit square. No training results are shown.</p>
+          <p>Consider the two-dimensional Helmholtz problem in Task 7. Each candidate specifies all 45,901 weights and biases of a fixed network. The evaluator returns two losses, one for the partial differential equation (PDE) and one for the boundary conditions. The figure shows the analytical solution of −Δ<i>u</i> − <i>k</i>²<i>u</i> = <i>k</i>² sin(<i>kx</i>) sin(<i>ky</i>) with <i>k</i> = 4π and zero boundary values on the unit square. No training results are shown.</p>
           <p>Instead of assigning the losses fixed weights, search for a set of solutions that captures their trade-offs. The proposed challenge is to do this across all 12 tasks under a common budget, without access to gradients.</p>
         </div>
       </section>
@@ -213,8 +214,8 @@
           <h3>What would a team submit?</h3>
           <p>Run your method on all 12 tasks. For each run, return the candidate parameter vectors and their objective values so the organizers can independently verify the nondominated set.</p>
           <h3>How is a run scored?</h3>
-          <p>Higher hypervolume (HV) means the verified set covers more of the objective space toward a fixed reference point. Each task uses its own affine scaling and reference point, derived from baseline runs and held fixed across teams and official seeds. Only finite, nondominated vectors that dominate the reference point contribute. Empty or invalid runs score zero.</p>
-          <p class="note">The final rules will specify the budget, seeds, score aggregation and submission format. The 2026 release below is for practice only.</p>
+          <p>Higher hypervolume (HV) means the verified set covers more of the objective space toward a fixed reference point. The preview scales each verified loss by the corresponding task reference input multiplied by 1.1. Only nondominated points strictly below the resulting reference point in every objective contribute. Empty or invalid runs score zero.</p>
+          <p class="note">The preview uses 20 runs per task and a provisional budget of 100,000 evaluations per run. The preview score is 100 times the equally weighted mean of the 12 task means. The budget and reference points are still being calibrated. Preview scores do not count as entries.</p>
         </div>
       </section>
 
@@ -268,9 +269,11 @@
       <section class="section split" id="resources">
         <div>
           <h2>Practice resources</h2>
-          <p class="intro-note">The 2027 evaluator and submission instructions have yet to be released.</p>
+          <p class="intro-note">Try the 2027 MATLAB evaluator and inspect the proposed scoring rules. The competition is pending confirmation. Submissions are not yet open.</p>
         </div>
         <ul class="reading">
+          <li><a class="external" href="https://github.com/ChengHust/EvoPINNs-CEC2027">EvoPINNs 2027 · Code preview on GitHub</a>
+            <span>12 tasks, two example algorithms, PlatEMO setup, provisional rules and independent scoring.</span></li>
           <li><a class="external" href="https://github.com/ChengHust/IEEE-CEC-Large-scale-Competition">EvoPINN 2026 benchmark on GitHub</a>
             <span>Practice with the previous release of the 12 tasks and its PlatEMO package.</span></li>
           <li><a class="external" href="https://www.docs2026.com/EvoPINNCompetition.html">DOCS 2026 EvoPINN Competition</a>

@@ -47,7 +47,7 @@ enableSwitch('views', button => {
   const view = button.dataset.view;
   plot.src = 'assets/' + view + '.webp';
   plot.alt = view === 'surface' ? surfaceAlt :
-    'Contour map on the unit square. Three positive and three negative lobes alternate between minus one and one.';
+    'Contour map on the unit square. Eight positive and eight negative lobes alternate between minus one and one.';
 });
 
 const body = document.querySelector('#tasks tbody');
