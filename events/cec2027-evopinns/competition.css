@@ -39,6 +39,10 @@ tbody tr:hover { background-color: #f7fafc; }
 #rules h3 + p { margin-top: 7px; }
 #rules p + h3 { margin-top: 23px; }
 .note { background: var(--paper); padding: 15px 20px; border-left: 3px solid var(--blue); font-size: .97rem; }
+.guide code { font: .92em/1.55 Consolas, monospace; color: var(--navy); overflow-wrap: anywhere; }
+.guide pre { margin: 14px 0 19px; background: var(--paper); padding: 12px 16px; white-space: pre-wrap; }
+.guide .prose h3:not(:first-child) { margin-top: 26px; }
+.guide .intro-note + a { display: inline-block; margin-top: 15px; font-weight: 600; }
 .timeline { list-style: none; }
 .timeline li { display: grid; grid-template-columns: minmax(160px, 29%) 1fr; gap: 5%; }
 .timeline li + li { border-top: 1px solid var(--rule); margin-top: 21px; padding-top: 21px; }

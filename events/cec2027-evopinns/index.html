@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EvoPINNs | Proposed IEEE CEC 2027 Competition on PINN Training</title>
-  <meta name="description" content="Explore the proposed EvoPINNs competition for IEEE CEC 2027. Compare 12 black-box PINN training tasks, preview the scoring protocol and see the provisional schedule.">
+  <title>EvoPINNs | IEEE CEC 2027 Competition on PINN Training</title>
+  <meta name="description" content="Explore the EvoPINNs competition at IEEE CEC 2027. Compare 12 black-box PINN training tasks, preview the scoring protocol and see the provisional schedule.">
   <link rel="canonical" href="https://www.chenghehust.com/events/cec2027-evopinns/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="EvoPINNs | Proposed IEEE CEC 2027 Competition">
+  <meta property="og:title" content="EvoPINNs | IEEE CEC 2027 Competition">
   <meta property="og:description" content="Can you train a physics-informed neural network using only loss values? Preview 12 tasks with up to 45,901 parameters. Entries are not yet open.">
   <meta property="og:url" content="https://www.chenghehust.com/events/cec2027-evopinns/">
   <meta property="og:image" content="https://www.chenghehust.com/events/cec2027-evopinns/assets/evopinns-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="EvoPINNs competition proposal and an illustrative Helmholtz field.">
+  <meta property="og:image:alt" content="EvoPINNs competition and an illustrative Helmholtz field.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../icons/id_clipart.png" type="image/png">
   <link rel="stylesheet" href="../cec2027-lsmop/style.css">
@@ -29,6 +29,8 @@
       <nav id="sections" aria-label="Competition navigation">
         <a href="#challenge">Challenge</a>
         <a href="#tasks">Tasks</a>
+        <a href="#experiments">Run</a>
+        <a href="#submission">Submit</a>
         <a href="#rules">Rules</a>
         <a href="#schedule">Schedule</a>
         <a href="#organizers">Organizers</a>
@@ -41,7 +43,7 @@
     <article class="wrap">
       <header class="hero" id="overview">
         <div class="intro">
-          <p class="eyebrow">IEEE CEC 2027 <span>Proposed competition</span></p>
+          <p class="eyebrow">IEEE CEC 2027 <span>Competition</span></p>
           <h1><span>EvoPINNs<span class="sr-only">:</span></span> Evolutionary Large-Scale Multi-Objective Optimization for PINN Training</h1>
           <p class="place">
             <span>
@@ -55,11 +57,11 @@
           </p>
           <p class="question">Can you train a physics-informed neural network from loss values alone?</p>
           <div class="actions">
-            <a class="primary" href="#tasks">Explore 12 tasks <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#rules">How scoring works <span aria-hidden="true">↓</span></a>
+            <a class="primary" href="#experiments">Run experiments <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#submission">Prepare a ZIP <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="https://github.com/ChengHust/EvoPINNs-CEC2027">Code preview <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="status">Dates are provisional. Entries are not yet open.</p>
+          <p class="status">IEEE CEC 2027 has accepted EvoPINNs. Dates are provisional. Entries are not yet open.</p>
         </div>
         <figure>
           <div class="plot">
@@ -75,7 +77,7 @@
         </figure>
       </header>
 
-      <dl class="dates" aria-label="Proposed benchmark summary">
+      <dl class="dates" aria-label="Benchmark summary">
         <div><dt>Benchmark tasks</dt><dd>12</dd></div>
         <div><dt>Decision variables</dt><dd>901–45,901</dd></div>
         <div><dt>Objectives per task</dt><dd>2 or 3</dd></div>
@@ -90,12 +92,12 @@
         <div class="prose">
           <p>A network can fit the boundary of a physical system and still violate the equation in its interior. How should an optimizer balance these errors?</p>
           <p>Consider the two-dimensional Helmholtz problem in Task 7. Each candidate specifies all 45,901 weights and biases of a fixed network. The evaluator returns two losses, one for the partial differential equation (PDE) and one for the boundary conditions. The figure shows the analytical solution of −Δ<i>u</i> − <i>k</i>²<i>u</i> = <i>k</i>² sin(<i>kx</i>) sin(<i>ky</i>) with <i>k</i> = 4π and zero boundary values on the unit square. No training results are shown.</p>
-          <p>Instead of assigning the losses fixed weights, search for a set of solutions that captures their trade-offs. The proposed challenge is to do this across all 12 tasks under a common budget, without access to gradients.</p>
+          <p>Instead of assigning the losses fixed weights, search for a set of solutions that captures their trade-offs. The challenge is to do this across all 12 tasks under a common budget, without access to gradients.</p>
         </div>
       </section>
 
       <section class="section" id="tasks">
-        <p class="label">Proposed benchmark</p>
+        <p class="label">Benchmark</p>
         <div class="table-title">
           <h2>Benchmark tasks</h2>
           <div class="switch" id="filters" role="group" aria-label="Filter by number of objectives" hidden>
@@ -106,7 +108,7 @@
         </div>
         <p class="hint"><span id="count" role="status">12 of 12 tasks</span> · Bars show the number of network parameters on a linear scale.</p>
         <table>
-          <caption class="sr-only">Proposed EvoPINNs tasks, problem dimensions and separate loss components to minimize</caption>
+          <caption class="sr-only">EvoPINNs preview tasks, problem dimensions and separate loss components to minimize</caption>
           <thead><tr>
             <th scope="col">Task</th>
             <th scope="col">Problem</th>
@@ -203,32 +205,74 @@
         </table>
       </section>
 
+      <section class="section split guide" id="experiments">
+        <div>
+          <p class="label">Practice · 0.2-rc2</p>
+          <h2>Run experiments</h2>
+          <p class="intro-note">12 tasks × 20 independent runs<br>300,000 evaluations per run<br>Population size: 100</p>
+          <a class="text-link" href="https://github.com/ChengHust/EvoPINNs-CEC2027/archive/refs/heads/main.zip">Download MATLAB code ↓</a>
+        </div>
+        <div class="prose">
+          <h3>1. Set up the evaluator</h3>
+          <p>Unpack the <a href="https://github.com/ChengHust/EvoPINNs-CEC2027#readme">GitHub package</a> in a fresh folder. From that folder, run these commands in a terminal. Use Python 3.9+ and MATLAB with the JVM and Statistics and Machine Learning Toolbox.</p>
+          <pre><code>python install_dependencies.py
+python install_dependencies.py --verify
+matlab -singleCompThread</code></pre>
+          <p>In MATLAB, run <code>setup_evopinns; check_checkpoints</code> for a synthetic check. It does not train a PINN.</p>
+          <h3>2. Add your PlatEMO algorithm</h3>
+          <p>Put <code>MyAlgorithm.m</code> and its MATLAB helpers directly in <code>Entries/MyAlgorithm/</code>. Use the standard <code>ALGORITHM</code> class and <code>Problem.Evaluation(X)</code>. Trim the last batch to the remaining budget. The runner sets the seeds, counts each query and saves the results.</p>
+          <h3>3. Choose one run or the full suite</h3>
+          <p>For one full-budget example on task A3, run 1:</p>
+          <pre><code>run_competition(@NSGAII,3,1)</code></pre>
+          <p>For all 240 runs of your own method, including packaging:</p>
+          <pre><code>archive = ExperimentRun(@MyAlgorithm);</code></pre>
+          <p class="note">The full suite uses 72 million evaluations. Repeating the command skips completed runs and starts interrupted runs from the beginning. Checkpoints are audit records, not saved optimizer states. Use a fresh results folder after changing your algorithm.</p>
+        </div>
+      </section>
+
+      <section class="section split guide" id="submission">
+        <div>
+          <p class="label">Submission guide</p>
+          <h2>Prepare one ZIP</h2>
+          <p class="intro-note"><strong>Entries are not open.</strong> Practice locally. The official submission channel and final deadline will be announced here.</p>
+        </div>
+        <div class="prose">
+          <h3>Include in the ZIP</h3>
+          <p>The runner creates <code>Results/MyAlgorithm/MyAlgorithm.zip</code> with your MATLAB source and 240 compact MAT files. Put a short <code>Description.pdf</code> in the same folder as the algorithm before packaging to include it. Describe the method, settings and dependencies.</p>
+          <h3>Keep locally</h3>
+          <p>Keep <code>LocalArchive/</code> for possible verification. It contains the final network parameters and local progress records. Do not upload this folder, the evaluator, training data or PlatEMO.</p>
+          <h3>Check before submitting</h3>
+          <pre><code>report = CheckSubmission(archive);
+disp(report.status)</code></pre>
+          <p>Each run records the first 100 evaluations and 20 checkpoints at intervals of 15,000 evaluations. Missing records stop scoring. An invalid record scores zero. A review flag requests inspection; it is not a disqualification.</p>
+          <p>Checkpoints help compare runs but do not certify budget compliance. Organizers may request selected original solutions and independently rerun submitted code. <a href="https://github.com/ChengHust/EvoPINNs-CEC2027/tree/main/Submission">Submission format and checks ↗</a></p>
+        </div>
+      </section>
+
       <section class="section split" id="rules">
         <div>
-          <p class="label">Proposed protocol</p>
+          <p class="label">Preview protocol</p>
           <h2>Rules and scoring</h2>
         </div>
         <div class="prose">
           <h3>What can the optimizer use?</h3>
-          <p>Treat the PlatEMO evaluator as a black box. The optimizer may query it only for objective values. Keep the network architecture and evaluator unchanged. Neither analytical gradients nor automatic differentiation may be used by the optimizer.</p>
-          <h3>What would a team submit?</h3>
-          <p>Run your method on all 12 tasks. For each run, return the candidate parameter vectors and their objective values so the organizers can independently verify the nondominated set.</p>
+          <p>Use loss values from charged queries only. Estimates based on those values are allowed. Do not use analytical or automatic derivatives of the benchmark, pretrained solutions or information from other runs. Keep the network and evaluator unchanged. Use one MATLAB compute thread per process and at most four independent processes.</p>
           <h3>How is a run scored?</h3>
-          <p>Higher hypervolume (HV) means the verified set covers more of the objective space toward a fixed reference point. The preview scales each verified loss by the corresponding task reference input multiplied by 1.1. Only nondominated points strictly below the resulting reference point in every objective contribute. Empty or invalid runs score zero.</p>
-          <p class="note">The preview uses 20 runs per task and a provisional budget of 100,000 evaluations per run. The preview score is 100 times the equally weighted mean of the 12 task means. The budget and reference points are still being calibrated. Preview scores do not count as entries.</p>
+          <p>Only the final set of up to 100 previously evaluated solutions counts. Checkpoint hypervolume (HV) describes the search history, not the score. Each loss is divided by 1.1 times its reference input. Compute HV against the all-ones point, average the 20 runs per task, then multiply the mean over 12 tasks by 100.</p>
+          <p class="note">A6 now uses reference inputs (120000000, 0.5, 0.75). Do not mix versions. Preview scores are provisional and do not count as entries. <a href="https://github.com/ChengHust/EvoPINNs-CEC2027/blob/main/Competition_Rules.pdf">Practice rules and reference table (PDF)</a></p>
         </div>
       </section>
 
       <section class="section split" id="schedule">
         <div>
           <p class="label">Provisional dates</p>
-          <h2>Proposed schedule</h2>
-          <p class="intro-note">Subject to acceptance by IEEE CEC 2027. Entries are not yet open.</p>
+          <h2>Provisional schedule</h2>
+          <p class="intro-note">Competition dates may change. Entries are not yet open.</p>
         </div>
         <ol class="timeline">
           <li><time datetime="2027-01">January 2027</time><div><h3>Competition launch</h3><p>Release the final rules, evaluator, baselines and scoring script.</p></div></li>
           <li><time datetime="2027-02">February–May 2027</time><div><h3>Practice period</h3><p>Publish answers to participant questions and check practice submissions.</p></div></li>
-          <li><time datetime="2027-07-20">20 July 2027</time><div><h3>Proposed entry deadline</h3><p>Close submissions and freeze code and configurations.</p></div></li>
+          <li><time datetime="2027-07-20">20 July 2027</time><div><h3>Tentative entry deadline</h3><p>Close submissions and freeze code and configurations.</p></div></li>
           <li><time datetime="2027-07-21">21–24 July 2027</time><div><h3>Verification</h3><p>Check compliance, reproduce finalist scores and resolve scoring queries.</p></div></li>
           <li><time datetime="2027-07-25">25–28 July 2027</time><div><h3>IEEE CEC 2027 · Edinburgh</h3><p>Present results and discuss the methods used by participating teams.</p></div></li>
         </ol>
@@ -269,7 +313,7 @@
       <section class="section split" id="resources">
         <div>
           <h2>Practice resources</h2>
-          <p class="intro-note">Try the 2027 MATLAB evaluator and inspect the proposed scoring rules. The competition is pending confirmation. Submissions are not yet open.</p>
+          <p class="intro-note">Try the MATLAB preview on all 12 tasks and review the provisional scoring rules. Submissions are not yet open.</p>
         </div>
         <ul class="reading">
           <li><a class="external" href="https://github.com/ChengHust/EvoPINNs-CEC2027">EvoPINNs 2027 · Code preview on GitHub</a>
@@ -292,7 +336,7 @@
       <a class="external" href="https://ieeecec.org/2027/">IEEE CEC 2027</a>
       <a href="#overview">Back to top ↑</a>
     </div>
-    <small>Competition proposal · The final rules and entry instructions will be posted here if the proposal is accepted.</small>
+    <small>The final rules and submission instructions will be posted here.</small>
   </footer>
 </body>
 </html>
